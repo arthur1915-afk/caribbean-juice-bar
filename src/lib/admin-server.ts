@@ -16,7 +16,7 @@ export function getAdminSupabase(request: NextRequest) {
 
 export async function verifyAdmin(request: NextRequest) {
   const config = getAdminSupabase(request);
-  if (config.error) return { error: config.error, status: config.status! };
+  if (!("url" in config)) return config;
   const authClient = createClient(config.url, config.anonKey, { auth: { persistSession: false, autoRefreshToken: false } });
   const { data, error } = await authClient.auth.getUser(config.token);
   const email = data.user?.email?.toLowerCase();
