@@ -85,3 +85,32 @@
 .floating-right{right:4%;top:13%;transform:rotate(7deg)}
 @media(max-width:800px){.hero-photo{left:8%;width:84%;height:47%;top:5%}.hero-floating{width:clamp(82px,19vw,125px);height:clamp(108px,25vw,158px);padding:5px}.floating-left{left:2%;top:24%}.floating-right{right:2%;top:12%}}
 @media(max-width:520px){.hero-photo{left:8%;width:84%;height:43%}.hero-floating{width:82px;height:108px}.floating-left{left:1%;top:21%}.floating-right{right:1%;top:11%}}
+
+
+/* Homepage conversion and mobile navigation refinements */
+.hero-buttons{gap:12px}
+.hero-buttons .button{min-height:48px;justify-content:center;padding:14px 20px}
+.hero-whatsapp{background:rgba(252,245,237,.88);border-color:rgba(34,26,67,.35);color:var(--ink);backdrop-filter:blur(8px)}
+.hero-whatsapp:hover{background:#fffdf9}
+.home-highlights{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:25px 10%;background:#fffdf9;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.home-highlights>div{display:flex;justify-content:center;align-items:center;gap:11px;font-size:10px;letter-spacing:.08em}
+.home-highlights svg{color:var(--ink);flex-shrink:0}
+.site-header nav a{white-space:nowrap}
+.site-header nav a:focus-visible,.header-cta:focus-visible,.button:focus-visible,.under-link:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+@media(max-width:800px){
+ .site-header{height:auto;min-height:80px;display:grid;grid-template-columns:1fr auto;gap:10px;padding:10px 5%}
+ .site-header nav{grid-column:1/-1;grid-row:2;display:flex;gap:18px;overflow-x:auto;white-space:nowrap;padding:7px 0 9px;scrollbar-width:none}
+ .site-header nav::-webkit-scrollbar{display:none}
+ .site-header nav a{font-size:10px}
+ .header-actions{grid-column:2;grid-row:1}
+ .home-highlights{padding:22px 6%;gap:10px}
+ .home-highlights>div{font-size:9px;gap:7px;text-align:center}
+}
+@media(max-width:520px){
+ .site-header{padding:9px 5% 4px}
+ .site-header nav{gap:19px}
+ .hero-buttons{gap:10px}
+ .hero-buttons .button{font-size:10px;padding:12px 13px;gap:8px}
+ .home-highlights{grid-template-columns:1fr;padding:17px 6%;gap:13px}
+ .home-highlights>div{justify-content:flex-start;font-size:10px}
+}
