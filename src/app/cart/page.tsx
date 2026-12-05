@@ -16,15 +16,15 @@ export default function CartPage() {
   const [pickup, setPickup] = useState("");
   const [notes, setNotes] = useState("");
   const [error, setError] = useState("");
-  const [sent, setSent] = useState(false);
+  const [sent, setSent] = useState(false);\n  const [saving, setSaving] = useState(false);
 
-  function submitOrder(event: React.FormEvent<HTMLFormElement>) {
+  async function submitOrder(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!items.length) { setError("Your bag is empty. Add something delicious first."); return; }
     if (!name.trim() || !phone.trim() || !pickup) { setError("Please complete your name, phone number and preferred collection time."); return; }
-    const orderLines = items.map(item => `• ${item.qty} × ${item.name} — RM ${(item.price * item.qty).toFixed(2)}`).join("\n");
+    setSaving(true);\n    let orderNumber: number | null = null;\n    try {\n      const response = await fetch("/api/orders", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name, phone, pickup, notes, items }) });\n      const result = await response.json();\n      if (!response.ok) { setError(result.error || "We could not save your order request."); setSaving(false); return; }\n      orderNumber = result.order?.order_number ?? null;\n    } catch { setError("We could not connect to the order system. Please try again."); setSaving(false); return; }\n    const orderLines = items.map(item => `• ${item.qty} × ${item.name} — RM ${(item.price * item.qty).toFixed(2)}`).join("\n");
     const message = [
-      "CARIBBEAN JUICE BAR — ORDER REQUEST",
+      "CARIBBEAN JUICE BAR — ORDER REQUEST",\n      ...(orderNumber ? [`Order number: #${orderNumber}`] : []),
       "",
       `Name: ${name.trim()}`,
       `Contact: ${phone.trim()}`,
@@ -44,7 +44,7 @@ export default function CartPage() {
     } else {
       window.location.href = `mailto:${BUSINESS_EMAIL}?subject=${subject}&body=${body}`;
     }
-    setSent(true);
+    setSent(true);\n    setSaving(false);
   }
 
   return <main className="cart-page">
@@ -76,9 +76,9 @@ export default function CartPage() {
           <div className="subtotal-row"><span>Items subtotal</span><strong>RM {subtotal.toFixed(2)}</strong></div>
           <p className="checkout-note">This sends an order request, not a confirmed booking. The team will confirm item availability, any applicable charges, collection time and payment arrangements.</p>
           {error && <p className="form-error" role="alert">{error}</p>}
-          {sent && <p className="form-success" role="status">Your order request has been prepared. Please complete sending it in your email or WhatsApp app.</p>}
-          <button className="button button-dark checkout-submit" type="submit">Send order request <ArrowRight size={16}/></button>
-          <p className="checkout-channel">{WHATSAPP_NUMBER ? "Your order request will open in WhatsApp." : `Your order request will open as an email to ${BUSINESS_EMAIL}.`}</p>
+          {sent && <p className="form-success" role="status">Your order request has been saved as #${orderNumber ?? ""}. Please send the prepared WhatsApp message to notify the team.</p>}
+          <button className="button button-dark checkout-submit" type="submit">{saving ? "Saving order…" : "Send order request"} <ArrowRight size={16}/></button>
+          <p className="checkout-channel">Your order is saved to the staff dashboard first. WhatsApp then opens so you can send the order to the team.</p>
         </form>
       </aside>
     </section>}
