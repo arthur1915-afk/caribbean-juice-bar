@@ -3,8 +3,6 @@ import { ArrowUpRight } from "lucide-react";
 import CartLink from "../../components/cart-link";
 
 const photos = [
-  {src:"/images/gallery/IMG_7188.jpeg",alt:"Caribbean Juice Bar photo 1",label:"Island moments"},
-  {src:"/images/gallery/IMG_7189.jpeg",alt:"Caribbean Juice Bar photo 2",label:"Island moments"},
   {src:"/images/gallery/IMG_7190.jpeg",alt:"Caribbean Juice Bar photo 3",label:"Island moments"},
   {src:"/images/gallery/IMG_7191.jpeg",alt:"Caribbean Juice Bar photo 4",label:"Island moments"},
   {src:"/images/gallery/IMG_7192.jpeg",alt:"Caribbean Juice Bar photo 5",label:"Island moments"},
