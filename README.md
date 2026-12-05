@@ -16,7 +16,7 @@ Responsive Next.js website for Caribbean Juice Bar JB.
 - Open http://localhost:3000
 
 ## Deploy
-Import this repository into Vercel. No environment variables are required for the email fallback. To enable WhatsApp order handoff, add `NEXT_PUBLIC_WHATSAPP_NUMBER` in Vercel with the business WhatsApp number in international format, digits only (for example, country code + number, without plus sign).
+Import this repository into Vercel. No environment variables are required for the email fallback. WhatsApp order handoff is configured to `601111456022` (the supplied Malaysian number `01111456022`, formatted with country code). It can be overridden with `NEXT_PUBLIC_WHATSAPP_NUMBER` in Vercel if the business number changes.
 
 ## Before public launch
 - Confirm the current menu, product prices, opening hours and service charges with the business.
