@@ -16,15 +16,22 @@ export default function CartPage() {
   const [pickup, setPickup] = useState("");
   const [notes, setNotes] = useState("");
   const [error, setError] = useState("");
-  const [sent, setSent] = useState(false);\n  const [saving, setSaving] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [saving, setSaving] = useState(false);
 
   async function submitOrder(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!items.length) { setError("Your bag is empty. Add something delicious first."); return; }
     if (!name.trim() || !phone.trim() || !pickup) { setError("Please complete your name, phone number and preferred collection time."); return; }
-    setSaving(true);\n    let orderNumber: number | null = null;\n    try {\n      const response = await fetch("/api/orders", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name, phone, pickup, notes, items }) });\n      const result = await response.json();\n      if (!response.ok) { setError(result.error || "We could not save your order request."); setSaving(false); return; }\n      orderNumber = result.order?.order_number ?? null;\n    } catch { setError("We could not connect to the order system. Please try again."); setSaving(false); return; }\n    const orderLines = items.map(item => `• ${item.qty} × ${item.name} — RM ${(item.price * item.qty).toFixed(2)}`).join("\n");
+    setSaving(true);
+    let orderNumber: number | null = null;
+    try {\n      const response = await fetch("/api/orders", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name, phone, pickup, notes, items }) });
+      const result = await response.json();
+      if (!response.ok) { setError(result.error || "We could not save your order request."); setSaving(false); return; }\n      orderNumber = result.order?.order_number ?? null;
+    } catch { setError("We could not connect to the order system. Please try again."); setSaving(false); return; }\n    const orderLines = items.map(item => `• ${item.qty} × ${item.name} — RM ${(item.price * item.qty).toFixed(2)}`).join("\n");
     const message = [
-      "CARIBBEAN JUICE BAR — ORDER REQUEST",\n      ...(orderNumber ? [`Order number: #${orderNumber}`] : []),
+      "CARIBBEAN JUICE BAR — ORDER REQUEST",
+      ...(orderNumber ? [`Order number: #${orderNumber}`] : []),
       "",
       `Name: ${name.trim()}`,
       `Contact: ${phone.trim()}`,
@@ -44,7 +51,8 @@ export default function CartPage() {
     } else {
       window.location.href = `mailto:${BUSINESS_EMAIL}?subject=${subject}&body=${body}`;
     }
-    setSent(true);\n    setSaving(false);
+    setSent(true);
+    setSaving(false);
   }
 
   return <main className="cart-page">
