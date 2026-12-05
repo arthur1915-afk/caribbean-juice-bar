@@ -29,3 +29,21 @@
 .add-to-bag{padding:13px;font-size:10px;letter-spacing:.04em}
 @media(max-width:800px){.items-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.item-art{height:205px}}
 @media(max-width:520px){.items-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.item-art{height:150px}.item-info{padding:12px}.item-info h3{font-size:16px}.item-info p{font-size:9px;min-height:76px}.item-info strong{font-size:10px}.add-to-bag{padding:10px 7px;font-size:9px}}
+
+/* Homepage refinements: authentic island photography and logo lockup */
+.logo-lockup{min-width:175px;gap:0}
+.logo-palm{width:45px;height:54px;margin-bottom:-3px}
+.logo-script{font:italic 36px/1 "Bodoni Moda",Georgia,serif;letter-spacing:-.075em;white-space:nowrap}
+.logo-subtitle{font-size:8px;letter-spacing:.42em;margin-top:7px}
+.hero-photo{background-image:url('/homepage/harbour-terrace.webp');background-position:center 54%}
+.story-image-one{background-image:url('/homepage/mocktail-and-bowl.webp')}
+.story-image-two{background-image:url('/homepage/harbour-seating.webp')}
+.serving-photo{background-image:url('/homepage/mocktail-and-bowl.webp')}
+.boutique-photo{background-image:url('/homepage/boutique-shelves.webp')}
+.boutique-gallery{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;padding:0 10% 90px;background:var(--paper)}
+.boutique-gallery>div{height:260px;background-size:cover;background-position:center}
+.boutique-gallery-one{background-image:url('/homepage/boutique-shelves.webp')}
+.boutique-gallery-two{background-image:url('/homepage/harbour-terrace.webp')}
+.boutique-gallery-three{background-image:url('/homepage/boutique-interior.webp')}
+@media(max-width:800px){.logo-palm{width:38px;height:43px}.logo-script{font-size:29px}.boutique-gallery{padding:0 7% 65px;gap:10px}.boutique-gallery>div{height:180px}}
+@media(max-width:520px){.logo-lockup{min-width:120px}.logo-palm{width:30px;height:34px}.logo-script{font-size:23px}.logo-subtitle{font-size:6px;margin-top:4px}.boutique-gallery{grid-template-columns:1fr 1fr}.boutique-gallery>div{height:145px}.boutique-gallery-three{display:none}}
