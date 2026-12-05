@@ -1,12 +1,19 @@
-# Caribbean Juice Bar website refresh
+# Caribbean Juice Bar website
 
-Next.js site with homepage and searchable, filterable menu. Original logo and owner-supplied venue photos are in public/.
+A responsive Next.js website for Caribbean Juice Bar JB, with a homepage and a searchable, category-filtered menu.
 
 ## Run locally
-Node.js 20.9+, then npm install && npm run dev.
+- Node.js 20.9 or later
+- `npm install`
+- `npm run dev`
+- Open http://localhost:3000
 
 ## Deploy
-Import this repository into Vercel. Vercel detects Next.js automatically.
+Import this repository into Vercel. The project uses the Next.js preset and requires no environment variables for the current version.
 
-## Before production
-Confirm current menu, pricing and opening hours with the business. The screenshot-derived image crops should be replaced by original full-resolution assets if available. Bookings, ordering and admin functions are a later phase.
+## Current implementation notes
+- Brand palette is based on the supplied website screenshots: warm cream (#FCF5ED) and deep navy-purple (#221A43).
+- Venue photographs are referenced from the existing Wix-hosted image CDN.
+- The header uses a code-drawn palm and wordmark lockup as a temporary logo treatment; replace it with the original logo artwork file before final launch.
+- Confirm menu availability, prices, service charge and opening hours with the business before launch.
+- Online ordering, reservations, event registration and an admin dashboard are not connected yet.
