@@ -76,7 +76,7 @@ export default function CartPage() {
           <div className="subtotal-row"><span>Items subtotal</span><strong>RM {subtotal.toFixed(2)}</strong></div>
           <p className="checkout-note">This sends an order request, not a confirmed booking. The team will confirm item availability, any applicable charges, collection time and payment arrangements.</p>
           {error && <p className="form-error" role="alert">{error}</p>}
-          {sent && <p className="form-success" role="status">Your order request has been saved as #${orderNumber ?? ""}. Please send the prepared WhatsApp message to notify the team.</p>}
+          {sent && <p className="form-success" role="status">Order request saved successfully. Please send the prepared WhatsApp message to notify the team.</p>}
           <button className="button button-dark checkout-submit" type="submit">{saving ? "Saving order…" : "Send order request"} <ArrowRight size={16}/></button>
           <p className="checkout-channel">Your order is saved to the staff dashboard first. WhatsApp then opens so you can send the order to the team.</p>
         </form>
