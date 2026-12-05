@@ -35,15 +35,15 @@
 .logo-palm{width:45px;height:54px;margin-bottom:-3px}
 .logo-script{font:italic 36px/1 "Bodoni Moda",Georgia,serif;letter-spacing:-.075em;white-space:nowrap}
 .logo-subtitle{font-size:8px;letter-spacing:.42em;margin-top:7px}
-.hero-photo{background-image:url('/homepage/harbour-terrace.webp');background-position:center 54%}
-.story-image-one{background-image:url('/homepage/mocktail-and-bowl.webp')}
-.story-image-two{background-image:url('/homepage/harbour-seating.webp')}
+.hero-photo{background-image:url('https://static.wixstatic.com/media/67bd81_4413175270dc4e538022310f4fd13dcf~mv2.jpeg/v1/fill/w_1600,h_1100,al_c,q_85/67bd81_4413175270dc4e538022310f4fd13dcf~mv2.jpeg');background-position:center 54%}
+.story-image-one{background-image:url('https://static.wixstatic.com/media/67bd81_63c90b3ec92c48c89430cf183712fb34~mv2.jpeg/v1/crop/x_72,y_0,w_935,h_1221/fill/w_900,h_900,al_c,q_85/WhatsApp%20Image%202024-05-30%20at%2013_27_58.jpeg')}
+.story-image-two{background-image:url('https://static.wixstatic.com/media/67bd81_0b46c4506333411286ed1357675ff925~mv2.jpeg/v1/crop/x_20,y_0,w_982,h_1280/fill/w_700,h_700,al_c,q_85/WhatsApp%20Image%202024-09-10%20at%2012_56_59%20%281%29.jpeg')}
 .serving-photo{background-image:url('/homepage/mocktail-and-bowl.webp')}
-.boutique-photo{background-image:url('/homepage/boutique-shelves.webp')}
+.boutique-photo{background-image:url('https://static.wixstatic.com/media/67bd81_bfac03ae2b6c4ae8aa18850fca90f23f~mv2.jpeg/v1/fill/w_850,h_1050,al_c,q_85/67bd81_bfac03ae2b6c4ae8aa18850fca90f23f~mv2.jpeg')}
 .boutique-gallery{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;padding:0 10% 90px;background:var(--paper)}
 .boutique-gallery>div{height:260px;background-size:cover;background-position:center}
 .boutique-gallery-one{background-image:url('/homepage/boutique-shelves.webp')}
 .boutique-gallery-two{background-image:url('/homepage/harbour-terrace.webp')}
-.boutique-gallery-three{background-image:url('/homepage/boutique-interior.webp')}
+.boutique-gallery-three{background-image:url('https://static.wixstatic.com/media/67bd81_bfac03ae2b6c4ae8aa18850fca90f23f~mv2.jpeg/v1/fill/w_850,h_1050,al_c,q_85/67bd81_bfac03ae2b6c4ae8aa18850fca90f23f~mv2.jpeg')}
 @media(max-width:800px){.logo-palm{width:38px;height:43px}.logo-script{font-size:29px}.boutique-gallery{padding:0 7% 65px;gap:10px}.boutique-gallery>div{height:180px}}
 @media(max-width:520px){.logo-lockup{min-width:120px}.logo-palm{width:30px;height:34px}.logo-script{font-size:23px}.logo-subtitle{font-size:6px;margin-top:4px}.boutique-gallery{grid-template-columns:1fr 1fr}.boutique-gallery>div{height:145px}.boutique-gallery-three{display:none}}
