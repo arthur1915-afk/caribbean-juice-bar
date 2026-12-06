@@ -1,0 +1,38 @@
+import Link from "next/link";
+import { ArrowUpRight, Instagram, Mail, MessageCircle, Music2, Users, Sparkles, CalendarDays } from "lucide-react";
+import CartLink from "../../components/cart-link";
+
+const opportunities = [
+  { icon: Sparkles, number: "01", title: "Brand partnerships", text: "Bring your brand to Caribbean. We’re open to thoughtful product collaborations, pop-ups, sampling and creative activations that feel right for our community." },
+  { icon: CalendarDays, number: "02", title: "Events & experiences", text: "Have an idea for a music night, workshop, launch, private gathering or something a little different? Let’s make the space part of the experience." },
+  { icon: Users, number: "03", title: "Creators & community", text: "We love connecting with local creators, artists, photographers and people who bring good energy. Let’s create something worth sharing." },
+  { icon: Music2, number: "04", title: "Food, drinks & lifestyle", text: "From guest menus and tasting sessions to lifestyle and wellness concepts, we’re happy to explore collaborations that complement the Caribbean spirit." }
+];
+
+export default function CollaborationsPage() {
+  const email = "mailto:juicebarcaribbean@gmail.com?subject=Collaboration%20with%20Caribbean%20Juice%20Bar";
+  return <main className="editorial-page collaborations-page">
+    <header className="editorial-header">
+      <Link href="/" className="editorial-brand">Caribbean <span>JUICE BAR</span></Link>
+      <nav><Link href="/">Home</Link><Link href="/menu">Menu</Link><Link href="/gallery">Gallery</Link><Link href="/events">Events</Link><Link href="/collaborations">Collaborations</Link><CartLink/></nav>
+    </header>
+    <section className="collab-hero">
+      <p className="kicker">GOOD PEOPLE. GOOD IDEAS. ✳</p>
+      <h1>Let’s make<br/><em>something happen.</em></h1>
+      <p>We’re always up for meeting good people and exploring ideas that bring the community together. If you have a collaboration in mind, we’d love to hear about it.</p>
+    </section>
+    <section className="collab-intro">
+      <div><p className="kicker">BETTER TOGETHER ✳</p><h2>Different ideas.<br/><em>Shared moments.</em></h2></div>
+      <div><p>Caribbean Juice Bar is more than a place to grab a refreshing drink. It’s a relaxed space by the water for people to connect, discover something new and enjoy the moment.</p><p>Whether you’re a brand, creator, artist, event organiser or a member of our local community, tell us what you’re thinking. We’re open to ideas that feel authentic, creative and fun.</p></div>
+    </section>
+    <section className="collab-types" aria-label="Collaboration opportunities">
+      {opportunities.map(item => <article className="collab-type" key={item.number}><span>{item.number}</span><h3>{item.title}</h3><p>{item.text}</p></article>)}
+    </section>
+    <section className="collab-contact">
+      <div><p className="kicker">HAVE AN IDEA? ✳</p><h2>Let’s start with<br/><em>a conversation.</em></h2><p>Share a little about yourself, your idea and what you’d like to create together. Our team will be happy to hear from you.</p>
+        <div className="collab-actions"><a href={email}><Mail size={15}/> Send an email <ArrowUpRight size={14}/></a><a href="https://wa.me/601111456022?text=Hi%20Caribbean%20Juice%20Bar%2C%20I%27d%20like%20to%20discuss%20a%20collaboration." target="_blank" rel="noreferrer"><MessageCircle size={15}/> WhatsApp us</a></div>
+      </div>
+    </section>
+    <footer className="editorial-footer"><Link href="/">← Back to Caribbean Juice Bar</Link><a href="https://www.instagram.com/caribbean.jb/" target="_blank" rel="noreferrer"><Instagram size={14}/> Follow along ↗</a></footer>
+  </main>;
+}
