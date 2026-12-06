@@ -1,66 +1,29 @@
+"use client";
+
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { useState } from "react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
 import CartLink from "../../components/cart-link";
 
 const photos = [
-  {src:"/images/gallery/IMG_7190.jpeg",alt:"Caribbean Juice Bar photo 3",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7191.jpeg",alt:"Caribbean Juice Bar photo 4",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7192.jpeg",alt:"Caribbean Juice Bar photo 5",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7193.jpeg",alt:"Caribbean Juice Bar photo 6",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7194.jpeg",alt:"Caribbean Juice Bar photo 7",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7195.jpeg",alt:"Caribbean Juice Bar photo 8",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7196.jpeg",alt:"Caribbean Juice Bar photo 9",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7197.jpeg",alt:"Caribbean Juice Bar photo 10",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7198.jpeg",alt:"Caribbean Juice Bar photo 11",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7199.jpeg",alt:"Caribbean Juice Bar photo 12",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7200.jpeg",alt:"Caribbean Juice Bar photo 13",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7201.jpeg",alt:"Caribbean Juice Bar photo 14",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7202.jpeg",alt:"Caribbean Juice Bar photo 15",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7203.jpeg",alt:"Caribbean Juice Bar photo 16",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7204.jpeg",alt:"Caribbean Juice Bar photo 17",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7205.jpeg",alt:"Caribbean Juice Bar photo 18",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7206.jpeg",alt:"Caribbean Juice Bar photo 19",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7207.jpeg",alt:"Caribbean Juice Bar photo 20",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7208.jpeg",alt:"Caribbean Juice Bar photo 21",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7209.jpeg",alt:"Caribbean Juice Bar photo 22",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7210.jpeg",alt:"Caribbean Juice Bar photo 23",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7211.jpeg",alt:"Caribbean Juice Bar photo 24",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7212.jpeg",alt:"Caribbean Juice Bar photo 25",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7213.jpeg",alt:"Caribbean Juice Bar photo 26",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7214.jpeg",alt:"Caribbean Juice Bar photo 27",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7215.jpeg",alt:"Caribbean Juice Bar photo 28",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7216.jpeg",alt:"Caribbean Juice Bar photo 29",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7217.jpeg",alt:"Caribbean Juice Bar photo 30",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7219.jpeg",alt:"Caribbean Juice Bar photo 31",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7220.jpeg",alt:"Caribbean Juice Bar photo 32",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7221.jpeg",alt:"Caribbean Juice Bar photo 33",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7222.jpeg",alt:"Caribbean Juice Bar photo 34",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7223.jpeg",alt:"Caribbean Juice Bar photo 35",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7224.jpeg",alt:"Caribbean Juice Bar photo 36",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7225.jpeg",alt:"Caribbean Juice Bar photo 37",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7226.jpeg",alt:"Caribbean Juice Bar photo 38",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7227.jpeg",alt:"Caribbean Juice Bar photo 39",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7228.jpeg",alt:"Caribbean Juice Bar photo 40",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7229.jpeg",alt:"Caribbean Juice Bar photo 41",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7230.jpeg",alt:"Caribbean Juice Bar photo 42",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7231.jpeg",alt:"Caribbean Juice Bar photo 43",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7232.jpeg",alt:"Caribbean Juice Bar photo 44",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7233.jpeg",alt:"Caribbean Juice Bar photo 45",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7234.jpeg",alt:"Caribbean Juice Bar photo 46",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7235.jpeg",alt:"Caribbean Juice Bar photo 47",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7236.jpeg",alt:"Caribbean Juice Bar photo 48",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7237.jpeg",alt:"Caribbean Juice Bar photo 49",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7238.jpeg",alt:"Caribbean Juice Bar photo 50",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7239.jpeg",alt:"Caribbean Juice Bar photo 51",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7240.jpeg",alt:"Caribbean Juice Bar photo 52",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7241.jpeg",alt:"Caribbean Juice Bar photo 53",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7242.jpeg",alt:"Caribbean Juice Bar photo 54",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7243.jpeg",alt:"Caribbean Juice Bar photo 55",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7244.jpeg",alt:"Caribbean Juice Bar photo 56",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7245.jpeg",alt:"Caribbean Juice Bar photo 57",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7246.jpeg",alt:"Caribbean Juice Bar photo 58",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7247.jpeg",alt:"Caribbean Juice Bar photo 59",label:"Caribbean moments"},
-  {src:"/images/gallery/IMG_7248.jpeg",alt:"Caribbean Juice Bar photo 60",label:"Caribbean moments"}
-];
+  ["IMG_7190.jpeg","Harbour views","place"],["IMG_7191.jpeg","A taste of the good life","food"],["IMG_7192.jpeg","A little refreshment","food"],["IMG_7193.jpeg","Under the palms","place"],["IMG_7194.jpeg","Sips by the sea","food"],["IMG_7195.jpeg","Our little harbour hideaway","place"],["IMG_7196.jpeg","Freshly blended","food"],["IMG_7197.jpeg","Easy afternoons","people"],["IMG_7198.jpeg","Colour in every bowl","food"],["IMG_7199.jpeg","A closer look at our place","place"],["IMG_7200.jpeg","Good people, good energy","people"],["IMG_7201.jpeg","Right by the water","place"],["IMG_7202.jpeg","A seat with a view","place"],["IMG_7203.jpeg","A little corner of Caribbean","place"],["IMG_7204.jpeg","A place to slow down","place"],["IMG_7205.jpeg","Made for sunny days","food"],["IMG_7206.jpeg","Harbour-side moments","place"],["IMG_7207.jpeg","Fresh flavours","food"],["IMG_7208.jpeg","The Caribbean welcome","place"],["IMG_7209.jpeg","A quiet corner","place"],["IMG_7210.jpeg","Take in the view","place"],["IMG_7211.jpeg","A moment in the sunshine","people"],["IMG_7212.jpeg","The view from our deck","place"],["IMG_7213.jpeg","The place we call home","place"],["IMG_7214.jpeg","Little details","place"],["IMG_7215.jpeg","A taste of the tropics","food"],["IMG_7216.jpeg","Island-inspired details","place"],["IMG_7217.jpeg","Good vibes all around","people"],["IMG_7219.jpeg","Fresh from the bar","food"],["IMG_7220.jpeg","Cheers to the moment","food"],["IMG_7221.jpeg","A peek inside the boutique","place"],["IMG_7222.jpeg","After the sun goes down","place"],["IMG_7223.jpeg","The people make the place","people"],["IMG_7224.jpeg","Make yourself at home","people"],["IMG_7225.jpeg","Golden-hour views","place"],["IMG_7226.jpeg","A bowl full of goodness","food"],["IMG_7227.jpeg","A little treat","food"],["IMG_7228.jpeg","Welcome to Caribbean","place"],["IMG_7229.jpeg","Fresh, colourful and delicious","food"],["IMG_7230.jpeg","A refreshing pick-me-up","food"],["IMG_7231.jpeg","Good food, great views","food"],["IMG_7232.jpeg","Made to brighten your day","food"],["IMG_7233.jpeg","Music and memories","people"],["IMG_7234.jpeg","Evenings by the harbour","place"],["IMG_7235.jpeg","Something refreshing","food"],["IMG_7236.jpeg","Fresh fruit, island mood","food"],["IMG_7237.jpeg","A sunny welcome","place"],["IMG_7238.jpeg","A little tropical colour","food"],["IMG_7239.jpeg","Freshly made","food"],["IMG_7240.jpeg","Nature's colours","food"],["IMG_7241.jpeg","A moment to unwind","people"],["IMG_7242.jpeg","Tropical goodness","food"],["IMG_7243.jpeg","The little details","place"],["IMG_7244.jpeg","A feast for the eyes","food"],["IMG_7245.jpeg","A drink in the sunshine","food"],["IMG_7246.jpeg","Caribbean details","place"],["IMG_7247.jpeg","A little brand love","place"],["IMG_7248.jpeg","Cheers, Caribbean style","food"]
+] as const;
 
-export default function GalleryPage(){return <main className="editorial-page"><header className="editorial-header"><Link href="/" className="editorial-brand">Caribbean <span>JUICE BAR</span></Link><nav><Link href="/">Home</Link><Link href="/menu">Menu</Link><Link href="/events">Past events</Link><CartLink/></nav></header><section className="editorial-hero"><p className="kicker">LIFE AT CARIBBEAN ✳</p><h1>Little moments.<br/><em>Caribbean memories.</em></h1><p>A glimpse of life at Caribbean Juice Bar — fresh flavours, easy afternoons, good people and moments by the harbour.</p></section><section className="photo-gallery">{photos.map((photo,i)=><figure className={i===0||i===3?"gallery-tall":""} key={photo.src}><img src={photo.src} alt={photo.alt} loading={i<6?"eager":"lazy"}/><figcaption>{photo.label}</figcaption></figure>)}</section><section className="gallery-bottom"><p>YOUR LITTLE CARIBBEAN ESCAPE</p><h2>Come make a moment with us.</h2><Link className="button button-dark" href="/menu">Explore the menu <ArrowUpRight size={15}/></Link></section><footer className="editorial-footer"><Link href="/">← Back to Caribbean Juice Bar</Link><Link href="https://www.instagram.com/caribbean.jb/" target="_blank">Follow along on Instagram ↗</Link></footer></main>}
+const filters = [{id:"all",label:"All moments"},{id:"place",label:"The place"},{id:"food",label:"Food & drinks"},{id:"people",label:"People & moments"}] as const;
+
+export default function GalleryPage(){
+  const [filter,setFilter]=useState("all");
+  const [active,setActive]=useState<number|null>(null);
+  const visible=photos.map((p,i)=>({...p,index:i})).filter(p=>filter==="all"||p[2]===filter);
+  const current=active===null?null:photos[active];
+  const move=(direction:number)=>setActive(i=>i===null?null:(i+direction+photos.length)%photos.length);
+  return <main className="editorial-page gallery-page">
+    <header className="editorial-header"><Link href="/" className="editorial-brand">Caribbean <span>JUICE BAR</span></Link><nav><Link href="/">Home</Link><Link href="/menu">Menu</Link><Link href="/events">Past events</Link><CartLink/></nav></header>
+    <section className="editorial-hero gallery-hero"><p className="kicker">LIFE AT CARIBBEAN ✳</p><h1>Little moments.<br/><em>Caribbean memories.</em></h1><p>A glimpse of life at Caribbean Juice Bar — fresh flavours, easy afternoons, good people and moments by the harbour.</p><div className="gallery-count"><strong>{photos.length}</strong><span>moments to explore</span></div></section>
+    <section className="gallery-explore" aria-label="Gallery filters"><div className="gallery-filter-row">{filters.map(f=><button key={f.id} className={filter===f.id?"active":""} onClick={()=>setFilter(f.id)}>{f.label}</button>)}</div><p>Showing {visible.length} {visible.length===1?"photo":"photos"}</p></section>
+    <section className="photo-gallery" aria-label="Caribbean Juice Bar photo gallery">{visible.map((photo,i)=><button type="button" className={i%7===0?"gallery-card gallery-tall":"gallery-card"} key={photo[0]} onClick={()=>setActive(photo.index)} aria-label={"Open photo: "+photo[1]}><img src={"/images/gallery/"+photo[0]} alt={photo[1]} loading={i<6?"eager":"lazy"}/><span className="gallery-card-overlay"><span>{photo[1]}</span><span className="gallery-open-icon"><ArrowUpRight size={17}/></span></span></button>)}</section>
+    <section className="gallery-bottom"><p>YOUR LITTLE CARIBBEAN ESCAPE</p><h2>Come make a moment with us.</h2><Link className="button button-dark" href="/menu">Explore the menu <ArrowUpRight size={15}/></Link></section>
+    <footer className="editorial-footer"><Link href="/">← Back to Caribbean Juice Bar</Link><Link href="https://www.instagram.com/caribbean.jb/" target="_blank">Follow along on Instagram ↗</Link></footer>
+    {current&&<div className="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" onClick={()=>setActive(null)}><button className="gallery-lightbox-close" onClick={()=>setActive(null)} aria-label="Close photo"><X/></button><button className="gallery-lightbox-arrow prev" onClick={e=>{e.stopPropagation();move(-1)}} aria-label="Previous photo"><ArrowLeft/></button><figure onClick={e=>e.stopPropagation()}><img src={"/images/gallery/"+current[0]} alt={current[1]}/><figcaption><span>{current[1]}</span><small>{active!+1} / {photos.length}</small></figcaption></figure><button className="gallery-lightbox-arrow next" onClick={e=>{e.stopPropagation();move(1)}} aria-label="Next photo"><ArrowRight/></button></div>}
+  </main>
+}
