@@ -25,6 +25,10 @@ export default function CollaborationsPage() {
       <div><p className="kicker">BETTER TOGETHER ✳</p><h2>Different ideas.<br/><em>Shared moments.</em></h2></div>
       <div><p>Caribbean Juice Bar is more than a place to grab a refreshing drink. It’s a relaxed space by the water for people to connect, discover something new and enjoy the moment.</p><p>Whether you’re a brand, creator, artist, event organiser or a member of our local community, tell us what you’re thinking. We’re open to ideas that feel authentic, creative and fun.</p></div>
     </section>
+    <section className="collab-intro">
+      <div><p className="kicker">A RECENT COLLABORATION ✳</p><h2>Food Truck Day<br/><em>with Pasta by Sin.</em></h2></div>
+      <div><p>We’re bringing a little extra flavour to the harbour with Pasta by Sin. Our Food Truck Day collaboration celebrates good food, creative local businesses and the kind of relaxed moments that bring people together.</p><p>Dates and timings will be announced through our Instagram Stories. Follow along so you don’t miss the update.</p><a className="home-text-link" href="https://www.instagram.com/caribbean.jb/" target="_blank" rel="noreferrer">Follow our updates <ArrowUpRight size={15}/></a></div>
+    </section>
     <section className="collab-types" aria-label="Collaboration opportunities">
       {opportunities.map(item => <article className="collab-type" key={item.number}><span>{item.number}</span><h3>{item.title}</h3><p>{item.text}</p></article>)}
     </section>
