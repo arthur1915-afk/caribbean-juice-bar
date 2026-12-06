@@ -334,3 +334,6 @@
  .home-v2-visit .home-visit-content{padding:62px 8%}
  .home-v2 .home-footer .footer-links{justify-content:flex-start}
 }
+
+/* Official Caribbean Juice Bar logo */
+.brand-logo-image{display:block;width:158px;height:78px;object-fit:contain;object-position:center;flex:none}.footer .brand-logo-image{width:170px;height:88px;filter:none}@media(max-width:520px){.brand-logo-image{width:112px;height:58px}.footer .brand-logo-image{width:150px;height:78px}}
