@@ -365,3 +365,16 @@
 .gallery-lightbox-arrow{top:50%;transform:translateY(-50%);width:48px;height:48px}
 .gallery-lightbox-arrow.prev{left:22px}.gallery-lightbox-arrow.next{right:22px}
 @media(max-width:700px){.gallery-explore{padding:0 5%;align-items:flex-start;flex-direction:column;gap:8px}.gallery-filter-row{gap:7px}.gallery-filter-row button{padding:9px 13px;font-size:10px}.photo-gallery{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:210px;padding:35px 5% 65px;gap:10px}.photo-gallery figure.gallery-tall,.photo-gallery .gallery-card.gallery-tall{grid-row:span 2}.gallery-card-overlay{opacity:1;padding:35px 10px 10px;font-size:15px}.gallery-open-icon{width:27px;height:27px}.gallery-lightbox{padding:60px 12px}.gallery-lightbox-arrow{width:38px;height:38px;top:auto;bottom:16px;transform:none}.gallery-lightbox-arrow.prev{left:calc(50% - 50px)}.gallery-lightbox-arrow.next{right:calc(50% - 50px)}.gallery-lightbox-close{right:13px;top:13px;width:38px;height:38px}.gallery-lightbox figure img{max-height:calc(100vh - 160px)}}
+
+
+.events-list{padding:20px 7% 90px;display:flex;flex-direction:column;gap:28px}
+.event-feature{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:42px;align-items:center;padding:32px;border:1px solid var(--line);background:#fffaf4}
+.event-copy .kicker{margin:0 0 18px}
+.event-copy h2{font:500 clamp(38px,5vw,58px)/1 var(--serif);color:var(--ink,#221a43);margin:0 0 20px}
+.event-copy>p:not(.kicker){font-size:13px;line-height:1.9;color:var(--muted);max-width:520px}
+.event-meta{display:flex;flex-direction:column;gap:12px;margin-top:25px}
+.event-meta span{display:flex;align-items:center;gap:10px;font-size:11px;color:var(--ink,#221a43)}
+.event-meta svg{flex:none;color:#a65b48}
+.event-posters{display:grid;grid-template-columns:1fr;gap:12px;min-width:0}
+.event-posters img{width:100%;max-height:580px;object-fit:cover;display:block}
+@media(max-width:760px){.events-list{padding:10px 5% 60px;gap:16px}.event-feature{grid-template-columns:1fr;gap:24px;padding:20px}.event-copy h2{font-size:42px}.event-posters img{max-height:none}}
