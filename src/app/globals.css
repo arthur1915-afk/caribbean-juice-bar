@@ -378,3 +378,26 @@
 .event-posters{display:grid;grid-template-columns:1fr;gap:12px;min-width:0}
 .event-posters img{width:100%;max-height:580px;object-fit:cover;display:block}
 @media(max-width:760px){.events-list{padding:10px 5% 60px;gap:16px}.event-feature{grid-template-columns:1fr;gap:24px;padding:20px}.event-copy h2{font-size:42px}.event-posters img{max-height:none}}
+
+
+/* Community photo and video submissions */
+.community-submit{display:grid;grid-template-columns:.9fr 1.1fr;gap:10%;padding:100px 10%;background:#eee5dc;align-items:start}
+.community-submit-copy h2{font:500 clamp(48px,6vw,76px)/1.02 var(--serif);letter-spacing:-.05em;margin:25px 0}
+.community-submit-copy h2 em{font-weight:500}
+.community-submit-copy>p:not(.kicker){font-size:12px;line-height:1.95;color:#706a78;max-width:390px}
+.community-note{border-left:2px solid #221a43;padding-left:14px;margin-top:24px}
+.community-form{display:flex;flex-direction:column;gap:18px}
+.community-form>label:not(.community-consent){display:flex;flex-direction:column;gap:8px;font-size:10px;letter-spacing:.04em}
+.community-form label span{color:#777}
+.community-form input:not([type=checkbox]):not([type=file]),.community-form textarea{width:100%;border:1px solid rgba(34,26,67,.2);background:#fcf5ed;padding:13px 14px;color:#221a43;font:12px var(--sans);outline:none}
+.community-form input:focus,.community-form textarea:focus{border-color:#221a43}
+.community-form textarea{resize:vertical}
+.community-file-label input[type=file]{width:100%;font:11px var(--sans);padding:13px;background:#fcf5ed;border:1px dashed rgba(34,26,67,.35)}
+.community-file-label small{font-size:9px;color:#777}
+.community-consent{display:flex;align-items:flex-start;gap:10px;font-size:10px;line-height:1.7;color:#625b6b}
+.community-consent input{margin-top:3px;accent-color:#221a43;flex:none}
+.community-submit-button{align-self:flex-start;cursor:pointer}
+.community-submit-button:disabled{opacity:.55;cursor:not-allowed}
+.community-feedback{font-size:11px;line-height:1.7;color:#221a43}
+.community-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;opacity:0!important}
+@media(max-width:700px){.community-submit{grid-template-columns:1fr;gap:30px;padding:75px 7%}.community-submit-copy h2{font-size:54px}.community-submit-button{width:100%;justify-content:center}}
