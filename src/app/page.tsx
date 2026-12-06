@@ -4,7 +4,7 @@ import CartLink from "../components/cart-link";
 
 const hours=[["Monday","3pm – 10pm"],["Tuesday","3pm – 10pm"],["Wednesday","3pm – 10pm"],["Thursday","3pm – 10pm"],["Friday","3pm – 11pm"],["Saturday","12pm – 12am"],["Sunday","12pm – 11pm"]];
 
-function BrandLogo(){return <span className="logo-lockup" aria-label="Caribbean Juice Bar"><svg className="logo-palm" viewBox="0 0 160 190" aria-hidden="true"><g fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round"><path d="M80 164 C83 122 82 82 80 49"/><path d="M80 51 C52 15 22 18 8 28 C39 25 58 39 80 56 M80 51 C66 12 85 3 98 8 C88 23 84 39 82 56 M80 51 C105 16 135 22 151 38 C120 30 99 42 83 58 M78 61 C44 40 17 52 12 68 C38 56 59 58 80 67 M83 62 C113 42 143 53 149 69 C122 57 102 61 82 69 M79 72 C50 62 31 77 26 91 C48 79 64 79 80 77 M84 73 C112 62 132 78 136 92 C113 80 97 80 83 78"/><path d="M70 166h22"/></g></svg><span className="logo-script">Caribbean</span><span className="logo-subtitle">JUICE BAR</span></span>}
+function BrandLogo(){return <img className="brand-logo-image" src="/images/caribbean-juice-bar-logo.png" alt="Caribbean Juice Bar" /> }
 
 export default function Home(){return <main>
 <div className="topline">SLOW DOWN · FUEL UP · ENJOY THE MOMENT</div>
