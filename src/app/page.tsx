@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, Clock3, Instagram, MapPin, MessageCircle, ShoppingBag } from "lucide-react";
 import CartLink from "../components/cart-link";
+import BrandLogo from "../components/brand-logo";
 
 const hours=[["Monday","3pm – 10pm"],["Tuesday","3pm – 10pm"],["Wednesday","3pm – 10pm"],["Thursday","3pm – 10pm"],["Friday","3pm – 11pm"],["Saturday","12pm – 12am"],["Sunday","12pm – 11pm"]];
-function BrandLogo(){return <img className="brand-logo-image" src="/images/caribbean-juice-bar-logo.png" alt="Caribbean Juice Bar"/>}
 
 export default function Home(){return <main className="home-redesign">
 <div className="topline">SLOW DOWN <span>✳</span> FUEL UP <span>✳</span> ENJOY THE MOMENT</div>
