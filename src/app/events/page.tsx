@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CalendarDays, Music2 } from "lucide-react";
+import { CalendarDays, Music2, ArrowUpRight, Images } from "lucide-react";
 import CartLink from "../../components/cart-link";
 import BrandLogo from "../../components/brand-logo";
 
@@ -15,4 +15,69 @@ const events: EventItem[] = [
   { title: "Christmas at Caribbean", tag: "A LITTLE SEASONAL CHEER", description: "A little festive sparkle, tropical surroundings and good company. We love dressing up the bar for the season and sharing those special moments with our Caribbean community.", images: ["/images/events/IMG_7281.jpeg"], date: "Seasonal moments", partner: "Caribbean Juice Bar JB" }
 ];
 
-export default function PastEventsPage(){return <main className="editorial-page"><header className="editorial-header"><Link href="/" className="editorial-brand"><BrandLogo/></Link><nav><Link href="/">Home</Link><Link href="/menu">Menu</Link><Link href="/gallery">Gallery</Link><Link href="/collaborations">Collaborations</Link><CartLink/></nav></header><section className="editorial-hero events-hero"><p className="kicker">GOOD TIMES, SHARED ✳</p><h1>Events &<br/><em>good memories.</em></h1><p>From beach-side games to nights filled with music, discover what’s happening at Caribbean Juice Bar.</p></section><section className="events-list">{events.map(event=><article className="event-feature" key={event.title}><div className="event-copy"><p className="kicker">{event.tag}</p><h2>{event.title}</h2><p>{event.description}</p><div className="event-meta"><span><CalendarDays size={16}/>{event.date}</span><span><Music2 size={16}/>{event.partner}</span></div></div><div className="event-posters">{event.images.map((src,index)=><img key={src} src={src} alt={event.title+" photo "+(index+1)}/>)}</div></article>)}</section><section className="events-contact"><p>Want to hear about the next gathering?</p><a href="https://www.instagram.com/caribbean.jb/" target="_blank" rel="noreferrer">Follow us on Instagram ↗</a></section><footer className="editorial-footer"><Link href="/">← Back to Caribbean Juice Bar</Link><Link href="/gallery">View gallery ↗</Link></footer></main>}
+function EventDetails({ event }: { event: EventItem }) {
+  return <div className="events-card-details">
+    <span><CalendarDays size={14}/>{event.date}</span>
+    <span><Music2 size={14}/>{event.partner}</span>
+  </div>;
+}
+
+export default function PastEventsPage() {
+  const featured = events[0];
+  const archive = events.slice(1);
+  return <main className="editorial-page events-page">
+    <header className="editorial-header">
+      <Link href="/" className="editorial-brand" aria-label="Caribbean Juice Bar home"><BrandLogo/></Link>
+      <nav><Link href="/">Home</Link><Link href="/menu">Menu</Link><Link href="/gallery">Gallery</Link><Link href="/collaborations">Collaborations</Link><CartLink/></nav>
+    </header>
+    <section className="events-hero-v2">
+      <div className="events-hero-copy">
+        <p className="kicker">GOOD TIMES, SHARED <span>✳</span> PUTERI HARBOUR</p>
+        <h1>More than a<br/><em>place to hang.</em></h1>
+        <p>Little moments, big sounds and good people. Take a look at what’s happening and the memories we’ve made together.</p>
+        <a className="events-hero-link" href="#event-highlights">Explore the events <span>↓</span></a>
+      </div>
+      <div className="events-hero-art" aria-label="Beach volleyball at Caribbean Juice Bar">
+        <img className="events-hero-photo-main" src={featured.images[0]} alt="Beach volleyball by the harbour"/>
+        <img className="events-hero-photo-small" src={featured.images[1]} alt="Volleyball activity at Caribbean Juice Bar"/>
+        <span className="events-photo-note">SUNSHINE. SEA BREEZE. GOOD COMPANY.</span>
+      </div>
+      <div className="events-hero-bottom"><span>THE CARIBBEAN COMMUNITY</span><span>EVENTS · MUSIC · EXPERIENCES</span></div>
+    </section>
+    <section className="events-featured-wrap" id="event-highlights">
+      <div className="events-section-heading">
+        <div><p className="kicker">MAKE A DAY OF IT</p><h2>At the bar<span>.</span></h2></div>
+        <p>There’s always room for one more on the court, by the water or around the table.</p>
+      </div>
+      <article className="events-featured-card">
+        <div className="events-featured-image"><img src={featured.images[0]} alt="Beach volleyball at Caribbean Juice Bar"/><span>ONGOING EXPERIENCE</span></div>
+        <div className="events-featured-copy">
+          <p className="kicker">{featured.tag}</p><h3>{featured.title}</h3><p>{featured.description}</p>
+          <EventDetails event={featured}/>
+        </div>
+      </article>
+    </section>
+    <section className="events-archive">
+      <div className="events-section-heading">
+        <div><p className="kicker">A LOOK BACK</p><h2>Good times, <em>on repeat.</em></h2></div>
+        <p>From live music and pop-ups to festive get-togethers, here are a few highlights from our community.</p>
+      </div>
+      <div className="events-card-grid">
+        {archive.map((event, index) => <article className="events-card" key={event.title}>
+          <div className="events-card-image"><img src={event.images[0]} alt={event.title+" event"}/>
+            {event.images.length > 1 && <span className="events-image-count"><Images size={13}/>{event.images.length} photos</span>}
+            <span className="events-card-number">0{index+2}</span>
+          </div>
+          <div className="events-card-copy"><p className="kicker">{event.tag}</p><h3>{event.title}</h3><p>{event.description}</p><EventDetails event={event}/></div>
+        </article>)}
+      </div>
+    </section>
+    <section className="events-contact-v2">
+      <p className="kicker">THE NEXT GOOD THING IS AROUND THE CORNER</p>
+      <h2>Save a little room<br/><em>for the unexpected.</em></h2>
+      <p>Want to join the next gathering or bring an idea to life with us?</p>
+      <a href="https://www.instagram.com/caribbean.jb/" target="_blank" rel="noreferrer">Follow us on Instagram <ArrowUpRight size={15}/></a>
+    </section>
+    <footer className="editorial-footer"><Link href="/">← Back to Caribbean Juice Bar</Link><Link href="/gallery">View gallery ↗</Link></footer>
+  </main>;
+}
