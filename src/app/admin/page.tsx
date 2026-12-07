@@ -1,6 +1,7 @@
 "use client";
 import {useCallback,useEffect,useMemo,useState} from "react";
 import Link from "next/link";
+import BrandLogo from "../../components/brand-logo";
 import {getSupabaseBrowserClient} from "../../lib/supabase-browser";
 import {ArrowLeft,RefreshCw,Search,LogOut,ClipboardList,Clock3,CheckCircle2,PackageCheck} from "lucide-react";
 type Order={id:string;order_number:number;customer_name:string;customer_phone:string;pickup_at:string;notes:string|null;items:{name:string;qty:number;price:number}[];subtotal:number;status:"pending"|"confirmed"|"preparing"|"ready"|"completed"|"cancelled";created_at:string};
