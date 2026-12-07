@@ -336,7 +336,7 @@
 }
 
 /* Official Caribbean Juice Bar logo */
-.brand-logo-image{display:block;width:116px;height:92px;object-fit:cover;object-position:center;mix-blend-mode:multiply;flex:none;background:#fcf5ed}.footer .brand-logo-image{width:178px;height:142px;filter:none}@media(max-width:520px){.brand-logo-image{width:104px;height:84px}.footer .brand-logo-image{width:150px;height:120px}}
+.brand-logo-image{display:block;width:116px;height:92px;object-fit:contain;object-position:center;mix-blend-mode:multiply;flex:none;background:#fcf5ed}.editorial-brand .brand-logo-image,.admin-brand .brand-logo-image{width:112px;height:78px;object-fit:contain}.footer .brand-logo-image{width:178px;height:142px;filter:none}@media(max-width:520px){.brand-logo-image{width:104px;height:84px}.footer .brand-logo-image{width:150px;height:120px}}
 
 
 /* Interactive Caribbean photo gallery */
