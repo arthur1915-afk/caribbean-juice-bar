@@ -71,7 +71,7 @@ export default function CartPage() {
       <div className="cart-items">
         <div className="cart-section-heading"><h2>Your selection</h2><span>{items.reduce((n,item)=>n+item.qty,0)} items</span></div>
         {items.map(item=><article className="cart-item" key={item.id}>
-          <div className="cart-item-art"><span>✳</span></div>
+          <div className="cart-item-art">{item.image ? <img src={item.image} alt={item.name}/> : <span>✳</span>}</div>
           <div className="cart-item-copy"><small>{item.category}</small><h3>{item.name}</h3><strong>RM {item.price.toFixed(2)}</strong>
             <div className="quantity-control"><button aria-label={`Remove one ${item.name}`} onClick={()=>setQuantity(item.id,item.qty-1)}><Minus size={13}/></button><span>{item.qty}</span><button aria-label={`Add one ${item.name}`} onClick={()=>setQuantity(item.id,item.qty+1)}><Plus size={13}/></button><button className="remove-item" onClick={()=>removeItem(item.id)} aria-label={`Remove ${item.name}`}><Trash2 size={14}/></button></div>
           </div><strong className="cart-line-total">RM {(item.price*item.qty).toFixed(2)}</strong>
