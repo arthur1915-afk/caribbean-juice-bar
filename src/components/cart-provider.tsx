@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 
-export type CartLine = { id: string; name: string; price: number; qty: number; category: string };
+export type CartLine = { id: string; name: string; price: number; qty: number; category: string; image?: string };
 type CartContextValue = {
   items: CartLine[];
   count: number;
