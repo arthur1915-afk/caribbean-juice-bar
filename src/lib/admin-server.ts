@@ -9,7 +9,7 @@ export function getAdminSupabase(request: NextRequest) {
   if (!url || !anonKey || !serviceKey) {
     return { error: "Supabase is not configured. Add the required environment variables in Vercel.", status: 503 as const };
   }
-  const token = request.headers.get("authorization")?.replace(/^Bearer\\s+/i, "");
+  const token = request.headers.get("authorization")?.replace(/^Bearer\s+/i, "");
   if (!token) return { error: "Please sign in as an administrator.", status: 401 as const };
   return { url, anonKey, serviceKey, allowed, token };
 }
