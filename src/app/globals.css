@@ -507,3 +507,87 @@
  .events-card-copy{padding:20px}
  .events-contact-v2{padding:75px 7%}
 }
+
+
+/* Events page: photo-led layout with a dedicated Good Vibes DJ gallery */
+.events-page-clean{overflow:hidden;background:#fcf5ed}
+.events-clean-hero{display:grid;grid-template-columns:.88fr 1.12fr;min-height:600px;background:#eee5dc}
+.events-clean-hero-copy{padding:95px 8vw 85px 10vw;align-self:center}
+.events-clean-hero-copy .kicker{font-size:8px;letter-spacing:.19em}
+.events-clean-hero-copy h1{font:500 clamp(58px,7.2vw,94px)/.98 var(--serif);letter-spacing:-.06em;margin:28px 0}
+.events-clean-hero-copy h1 em,.good-vibes-heading h2 em,.events-other-heading h2 em,.events-clean-cta h2 em{font-weight:500;color:#9a7c6d}
+.events-clean-hero-copy>p:not(.kicker){max-width:380px;font-size:13px;line-height:1.95;color:#706a78}
+.events-clean-scroll{display:inline-flex;gap:22px;align-items:center;margin-top:35px;padding-bottom:9px;border-bottom:1px solid var(--ink);font-size:8px;letter-spacing:.16em}
+.events-clean-scroll span{font-size:17px}
+.events-clean-hero-image{position:relative;min-height:600px}
+.events-clean-hero-image:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(18,13,29,.5))}
+.events-clean-hero-image>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%}
+.events-clean-image-caption{position:absolute;z-index:1;bottom:26px;left:30px;right:30px;display:flex;justify-content:space-between;color:white;font-size:8px;letter-spacing:.17em}
+.good-vibes-feature{padding:105px 9% 100px}
+.good-vibes-heading{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:38px}
+.good-vibes-heading .kicker{margin:0 0 16px}
+.good-vibes-heading h2,.events-other-heading h2{font:500 clamp(50px,6.5vw,82px)/.96 var(--serif);letter-spacing:-.055em;margin:0}
+.good-vibes-heading>p{max-width:370px;font-size:12px;line-height:1.95;color:#706a78;margin:0 0 7px}
+.good-vibes-gallery{display:grid;grid-template-columns:1.2fr .8fr .8fr;grid-template-rows:260px 260px;gap:12px}
+.gv-photo{position:relative;overflow:hidden;margin:0;background:#e6ddd3}
+.gv-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.gv-photo figcaption{position:absolute;bottom:0;left:0;right:0;padding:30px 15px 13px;color:white;background:linear-gradient(transparent,rgba(15,10,25,.68));font-size:9px;letter-spacing:.1em}
+.gv-dj-main{grid-row:span 2}
+.gv-dj-main img{object-position:center}
+.gv-dj-second img{object-position:center 30%}
+.gv-poster img{object-fit:contain;background:#f2e8db}
+.gv-main-poster img{object-fit:cover}
+.good-vibes-footer{display:grid;grid-template-columns:1.2fr .8fr;gap:10%;align-items:start;margin-top:28px;padding-top:25px;border-top:1px solid var(--line)}
+.good-vibes-footer>p{font-size:12px;line-height:1.9;color:#706a78;margin:0;max-width:600px}
+.events-meta-clean{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.events-meta-clean span{display:flex;align-items:flex-start;gap:9px;font-size:9px;line-height:1.65;color:#403951}
+.events-meta-clean svg{flex:none;color:#a65b48;margin-top:1px}
+.good-vibes-footer .events-meta-clean{margin-top:0}
+.events-other-clean{padding:95px 9% 110px;background:#f0e8df}
+.events-other-heading{margin-bottom:42px}
+.events-other-heading .kicker{margin:0 0 17px}
+.events-other-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 20px}
+.event-clean-card{min-width:0;background:#fcf5ed}
+.event-clean-card-image{height:220px;position:relative;overflow:hidden;background:#e3d9cf}
+.event-clean-card-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.event-clean-card:hover .event-clean-card-image img{transform:scale(1.035)}
+.event-clean-card-image>span{position:absolute;top:12px;left:13px;color:white;font:italic 17px var(--serif);text-shadow:0 1px 6px #0009}
+.event-clean-card-body{padding:22px 21px 24px}
+.event-clean-card-body .kicker{font-size:8px;line-height:1.5;margin:0 0 12px}
+.event-clean-card-body h3{font:500 29px/1.05 var(--serif);letter-spacing:-.035em;margin:0 0 13px}
+.event-clean-card-body>p:not(.kicker){font-size:10px;line-height:1.85;color:#706a78;margin:0}
+.event-clean-card-body .events-meta-clean{padding-top:16px;margin-top:17px;border-top:1px solid var(--line)}
+.events-clean-cta{padding:95px 8%;text-align:center;background:#221a43;color:#fcf5ed}
+.events-clean-cta .kicker{color:#d7bda4}
+.events-clean-cta h2{font:500 clamp(48px,6.5vw,78px)/.98 var(--serif);letter-spacing:-.05em;margin:24px 0}
+.events-clean-cta h2 em{color:#d7bda4}
+.events-clean-cta>p:not(.kicker){font-size:11px;line-height:1.8;color:#e4ddeb;margin:0 0 25px}
+.events-clean-cta>a{display:inline-flex;align-items:center;gap:10px;padding:14px 19px;border:1px solid #ffffff70;font-size:10px}
+@media(max-width:850px){
+ .events-clean-hero{grid-template-columns:.9fr 1.1fr;min-height:500px}
+ .events-clean-hero-copy{padding:70px 6vw}
+ .events-clean-hero-image{min-height:500px}
+ .good-vibes-feature,.events-other-clean{padding-left:7%;padding-right:7%}
+ .good-vibes-gallery{grid-template-rows:220px 220px}
+ .events-other-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ .events-clean-hero{grid-template-columns:1fr}
+ .events-clean-hero-copy{padding:68px 7% 48px}
+ .events-clean-hero-copy h1{font-size:clamp(58px,13vw,78px)}
+ .events-clean-hero-image{min-height:350px}
+ .events-clean-image-caption{left:17px;right:17px;bottom:17px;font-size:7px}
+ .good-vibes-feature{padding:72px 6%}
+ .good-vibes-heading{display:block;margin-bottom:25px}
+ .good-vibes-heading>p{margin-top:17px}
+ .good-vibes-gallery{grid-template-columns:1fr 1fr;grid-template-rows:220px 170px 170px;gap:8px}
+ .gv-dj-main{grid-column:span 2;grid-row:auto}
+ .gv-dj-second{grid-column:span 1}
+ .gv-main-poster{grid-column:span 2}
+ .good-vibes-footer{grid-template-columns:1fr;gap:20px}
+ .events-other-clean{padding:72px 6% 80px}
+ .events-other-grid{grid-template-columns:1fr;gap:17px}
+ .event-clean-card-image{height:240px}
+ .event-clean-card-body{padding:20px}
+ .events-clean-cta{padding:75px 7%}
+}
