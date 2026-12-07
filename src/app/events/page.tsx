@@ -66,8 +66,11 @@ export default function PastEventsPage() {
     <section className="events-other-clean">
       <div className="events-other-heading"><p className="kicker">MORE FROM OUR COMMUNITY</p><h2>And the memories<br/><em>keep coming.</em></h2></div>
       <div className="events-other-grid">
-        {otherEvents.map((event,index)=><article className="event-clean-card" key={event.title}>
-          <div className="event-clean-card-image"><img src={event.images[0]} alt={event.title+" at Caribbean Juice Bar"}/><span>0{index+2}</span></div>
+        {otherEvents.map((event,index)=><article className={"event-clean-card"+(event.title==="Food Truck Day"?" event-food-truck":"")} key={event.title}>
+          {event.title==="Food Truck Day" ? <div className="food-truck-photo-grid">
+            <figure className="food-truck-photo food-truck-photo-main"><img src={event.images[0]} alt="Pasta by Sin food truck pop-up at Caribbean Juice Bar"/><span>0{index+2}</span></figure>
+            {event.images.slice(1).map((src,photoIndex)=><figure className="food-truck-photo" key={src}><img src={src} alt={"Food Truck Day photo "+(photoIndex+2)}/></figure>)}
+          </div> : <div className="event-clean-card-image"><img src={event.images[0]} alt={event.title+" at Caribbean Juice Bar"}/><span>0{index+2}</span></div>}
           <div className="event-clean-card-body"><p className="kicker">{event.tag}</p><h3>{event.title}</h3><p>{event.description}</p><EventMeta event={event}/></div>
         </article>)}
       </div>
