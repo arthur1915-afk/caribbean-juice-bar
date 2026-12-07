@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Instagram, Mail, MessageCircle, Music2, Users, Sparkles, CalendarDays } from "lucide-react";
 import CartLink from "../../components/cart-link";
+import BrandLogo from "../../components/brand-logo";
 
 const opportunities = [
   { icon: Sparkles, number: "01", title: "Brand partnerships", text: "Bring your brand to Caribbean. We’re open to thoughtful product collaborations, pop-ups, sampling and creative activations that feel right for our community." },
@@ -13,7 +14,7 @@ export default function CollaborationsPage() {
   const email = "mailto:juicebarcaribbean@gmail.com?subject=Collaboration%20with%20Caribbean%20Juice%20Bar";
   return <main className="editorial-page collaborations-page">
     <header className="editorial-header">
-      <Link href="/" className="editorial-brand">Caribbean <span>JUICE BAR</span></Link>
+      <Link href="/" className="editorial-brand"><BrandLogo/></Link>
       <nav><Link href="/">Home</Link><Link href="/menu">Menu</Link><Link href="/gallery">Gallery</Link><Link href="/events">Events</Link><Link href="/collaborations">Collaborations</Link><CartLink/></nav>
     </header>
     <section className="collab-hero">
