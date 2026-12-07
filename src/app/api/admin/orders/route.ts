@@ -6,9 +6,26 @@ export const dynamic = "force-dynamic";
 export async function GET(request: NextRequest) {
   const auth = await verifyAdmin(request);
   if ("error" in auth) return NextResponse.json({ error: auth.error }, { status: auth.status });
-  const { data, error } = await auth.db.from("orders").select("*").order("created_at", { ascending: false }).limit(200);
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-  return NextResponse.json({ orders: data });
+
+  // Supabase projects commonly cap a single response at 1,000 rows.
+  // Page through the table so the dashboard's totals are not based on an arbitrary latest-200 sample.
+  const pageSize = 1000;
+  const maxRows = 20000;
+  const orders: Record<string, unknown>[] = [];
+  for (let offset = 0; offset < maxRows; offset += pageSize) {
+    const { data, error } = await auth.db
+      .from("orders")
+      .select("*")
+      .order("created_at", { ascending: false })
+      .range(offset, offset + pageSize - 1);
+    if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+    const page = data || [];
+    orders.push(...page);
+    if (page.length < pageSize) {
+      return NextResponse.json({ orders, isComplete: true, loadedCount: orders.length });
+    }
+  }
+  return NextResponse.json({ orders, isComplete: false, loadedCount: orders.length });
 }
 
 export async function PATCH(request: NextRequest) {
