@@ -51,8 +51,10 @@ export async function PATCH(request: NextRequest) {
     : body.table === "events"
     ? ["title","description","event_date","end_date","image_url","event_type","location","is_published","sort_order"]
     : ["content_key","content_value"];
-  const item: Record<string, unknown> = { updated_at: new Date().toISOString() };
+  const item: Record<string, unknown> = {};
+  if (body.table === "menu_items" || body.table === "site_content") item.updated_at = new Date().toISOString();
   for (const key of allowed) if (key in body.item) item[key] = body.item[key];
+  if (body.table === "events" && item.end_date === "") item.end_date = null;
   const { data, error } = await auth.db.from(body.table).update(item).eq("id", body.id).select("*").single();
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
   return NextResponse.json({ item: data });
