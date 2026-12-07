@@ -642,7 +642,7 @@
 @media(max-width:760px){.admin-content-list{grid-template-columns:1fr}.admin-content-card{align-items:flex-start}.admin-content-card-actions{flex-direction:column}.admin-section-tabs button{font-size:9px;padding:10px}.admin-form-grid{grid-template-columns:1fr}.admin-field.wide{grid-column:auto}.admin-content-heading{align-items:flex-start}}
 
 
-/* Minimal icon-only admin access, tucked into the bottom-right corner */
-.floating-admin-link{position:fixed;right:12px;bottom:12px;z-index:40;width:28px;height:28px;display:grid;place-items:center;border:1px solid rgba(34,26,67,.12);border-radius:50%;background:rgba(252,245,237,.52);color:rgba(34,26,67,.28);opacity:.42;box-shadow:none;backdrop-filter:blur(5px);transition:opacity .2s ease,color .2s ease,background .2s ease}
-.floating-admin-link:hover,.floating-admin-link:focus-visible{opacity:.95;color:#221a43;background:#fcf5ed;outline:none}
-@media(max-width:600px){.floating-admin-link{right:9px;bottom:9px;width:25px;height:25px}.floating-admin-link svg{width:12px;height:12px}}
+/* Admin access sits at the bottom edge of the page, aligned with the footer */
+.floating-admin-link{position:relative;z-index:4;display:grid;place-items:center;width:27px;height:27px;margin:-34px 12px 7px auto;border:1px solid rgba(252,245,237,.2);border-radius:50%;background:rgba(252,245,237,.12);color:rgba(252,245,237,.48);opacity:.62;box-shadow:none;transition:opacity .2s ease,color .2s ease,background .2s ease}
+.floating-admin-link:hover,.floating-admin-link:focus-visible{opacity:1;color:#221a43;background:#fcf5ed;outline:none}
+@media(max-width:600px){.floating-admin-link{width:24px;height:24px;margin-top:-31px;margin-right:9px}.floating-admin-link svg{width:12px;height:12px}}
