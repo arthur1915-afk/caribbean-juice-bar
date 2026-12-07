@@ -1,4 +1,8 @@
+"use client";
+
 import Link from "next/link";
+import { useEffect, useState } from "react";
+import { getSupabaseBrowserClient } from "../../lib/supabase-browser";
 import { CalendarDays, Music2, ArrowUpRight, Instagram } from "lucide-react";
 import CartLink from "../../components/cart-link";
 import BrandLogo from "../../components/brand-logo";
@@ -28,6 +32,8 @@ function EventMeta({event}:{event:EventItem}) {
 }
 
 export default function PastEventsPage() {
+  const [displayEvents,setDisplayEvents]=useState(otherEvents);
+  useEffect(()=>{let alive=true;const supabase=getSupabaseBrowserClient();if(!supabase)return;supabase.from("events").select("title,description,event_date,image_url,event_type,location,is_published,sort_order").eq("is_published",true).order("sort_order",{ascending:true}).then(({data,error})=>{if(!alive||error||!data?.length)return;setDisplayEvents(data.map((row,index)=>({title:row.title,tag:(row.event_type||"EVENT").toUpperCase()+" · CARIBBEAN JUICE BAR",description:row.description||"",images:row.image_url?[row.image_url]:[],date:row.event_date?new Date(row.event_date).toLocaleString("en-MY",{dateStyle:"medium",timeStyle:"short"}):"Date to be announced",partner:row.location||"Caribbean Juice Bar JB"})));});return()=>{alive=false;};},[]);
   return <main className="editorial-page events-page-clean">
     <header className="editorial-header">
       <Link href="/" className="editorial-brand" aria-label="Caribbean Juice Bar home"><BrandLogo/></Link>
@@ -66,11 +72,11 @@ export default function PastEventsPage() {
     <section className="events-other-clean">
       <div className="events-other-heading"><p className="kicker">MORE FROM OUR COMMUNITY</p><h2>And the memories<br/><em>keep coming.</em></h2></div>
       <div className="events-other-grid">
-        {otherEvents.map((event,index)=><article className={"event-clean-card"+(event.title==="Food Truck Day"?" event-food-truck":"")} key={event.title}>
-          {event.title==="Food Truck Day" ? <div className="food-truck-photo-grid">
+        {displayEvents.map((event,index)=><article className={"event-clean-card"+(event.title==="Food Truck Day"?" event-food-truck":"")} key={event.title}>
+          {event.title==="Food Truck Day" && event.images.length>1 ? <div className="food-truck-photo-grid">
             <figure className="food-truck-photo food-truck-photo-main"><img src={event.images[0]} alt="Pasta by Sin food truck pop-up at Caribbean Juice Bar"/><span>0{index+2}</span></figure>
             {event.images.slice(1).map((src,photoIndex)=><figure className="food-truck-photo" key={src}><img src={src} alt={"Food Truck Day photo "+(photoIndex+2)}/></figure>)}
-          </div> : <div className="event-clean-card-image"><img src={event.images[0]} alt={event.title+" at Caribbean Juice Bar"}/><span>0{index+2}</span></div>}
+          </div> : <div className="event-clean-card-image">{event.images[0] ? <img src={event.images[0]} alt={event.title+" at Caribbean Juice Bar"}/> : <div className="event-image-placeholder"/>}<span>0{index+2}</span></div>}
           <div className="event-clean-card-body"><p className="kicker">{event.tag}</p><h3>{event.title}</h3><p>{event.description}</p><EventMeta event={event}/></div>
         </article>)}
       </div>
