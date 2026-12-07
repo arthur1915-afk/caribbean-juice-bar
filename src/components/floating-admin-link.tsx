@@ -1,3 +1,5 @@
+import { LockKeyhole } from "lucide-react";
+
 export function FloatingAdminLink() {
   return (
     <a
@@ -6,8 +8,7 @@ export function FloatingAdminLink() {
       aria-label="Admin login"
       title="Admin"
     >
-      <span aria-hidden="true">↗</span>
-      <span className="floating-admin-label">Admin</span>
+      <LockKeyhole size={13} strokeWidth={1.7} aria-hidden="true" />
     </a>
   );
 }
