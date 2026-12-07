@@ -5,6 +5,7 @@ import { useState } from "react";
 import { ArrowLeft, ArrowRight, Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
 import { useCart } from "../../components/cart-provider";
 import CartLink from "../../components/cart-link";
+import BrandLogo from "../../components/brand-logo";
 
 const BUSINESS_EMAIL = "juicebarcaribbean@gmail.com";
 const WHATSAPP_NUMBER = "601111456022"; // Caribbean Juice Bar WhatsApp, Malaysia (+60)
@@ -60,7 +61,7 @@ export default function CartPage() {
 
   return <main className="cart-page">
     <header className="site-header">
-      <Link href="/" className="wordmark"><span className="logo-lockup"><span className="logo-palm">♧</span><span className="logo-script">Caribbean</span><span className="logo-subtitle">JUICE BAR</span></span></Link>
+      <Link href="/" className="wordmark"><BrandLogo/></Link>
       <nav><Link href="/#story">Our story</Link><Link href="/menu">Menu</Link><Link href="/#boutique">Boutique</Link><Link href="/#visit">Find us</Link></nav>
       <div className="header-actions"><CartLink/></div>
     </header>
@@ -93,6 +94,6 @@ export default function CartPage() {
         </form>
       </aside>
     </section>}
-    <footer className="footer"><Link href="/" className="wordmark footer-mark"><span className="logo-lockup"><span className="logo-palm">♧</span><span className="logo-script">Caribbean</span><span className="logo-subtitle">JUICE BAR</span></span></Link><p>Slow down. Fuel up. Enjoy the moment.</p><div className="footer-links"><a href={`mailto:${BUSINESS_EMAIL}`}>Email us</a></div><small>© {new Date().getFullYear()} Caribbean Juice Bar · Sandy Beach, Puteri Harbour</small></footer>
+    <footer className="footer"><Link href="/" className="wordmark footer-mark"><BrandLogo/></Link><p>Slow down. Fuel up. Enjoy the moment.</p><div className="footer-links"><a href={`mailto:${BUSINESS_EMAIL}`}>Email us</a></div><small>© {new Date().getFullYear()} Caribbean Juice Bar · Sandy Beach, Puteri Harbour</small></footer>
   </main>;
 }
