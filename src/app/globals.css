@@ -1169,3 +1169,70 @@
  .menu-board-description h2{font-size:17px}
  .menu-board-description p{font-size:8px;-webkit-line-clamp:2}
 }
+
+
+/* One consistent brand mark treatment across every public page header */
+.site-header,.editorial-header{
+  min-height:88px;
+  height:88px;
+  padding:0 clamp(22px,6vw,84px);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:clamp(16px,2.5vw,34px);
+}
+.site-header .wordmark,.editorial-header .editorial-brand{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  flex:0 0 164px;
+  width:164px;
+  min-width:164px;
+  height:76px;
+  margin:0;
+  padding:0;
+  line-height:1;
+  font:inherit;
+  letter-spacing:normal;
+  border:0;
+  background:transparent;
+}
+.site-header .wordmark .brand-logo-image,
+.editorial-header .editorial-brand .brand-logo-image{
+  display:block;
+  width:154px;
+  height:72px;
+  max-width:100%;
+  max-height:72px;
+  margin:0;
+  padding:0;
+  object-fit:contain;
+  object-position:left center;
+  background:transparent;
+  mix-blend-mode:multiply;
+  flex:none;
+}
+.site-header nav,.editorial-header nav{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex:1 1 auto;
+  min-width:0;
+}
+.site-header .header-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex:0 0 auto}
+.editorial-header nav{gap:clamp(12px,2vw,28px)}
+.site-header nav a,.editorial-header nav a{white-space:nowrap}
+@media(max-width:800px){
+ .site-header,.editorial-header{min-height:82px;height:82px;padding:0 5%;gap:12px}
+ .site-header .wordmark,.editorial-header .editorial-brand{flex-basis:138px;width:138px;min-width:138px;height:68px}
+ .site-header .wordmark .brand-logo-image,.editorial-header .editorial-brand .brand-logo-image{width:132px;height:64px;max-height:64px}
+ .site-header nav{gap:14px}
+ .editorial-header nav{gap:12px}
+}
+@media(max-width:600px){
+ .site-header,.editorial-header{min-height:78px;height:auto;padding:7px 5%;gap:8px}
+ .site-header .wordmark,.editorial-header .editorial-brand{flex-basis:120px;width:120px;min-width:120px;height:60px}
+ .site-header .wordmark .brand-logo-image,.editorial-header .editorial-brand .brand-logo-image{width:116px;height:58px;max-height:58px}
+ .site-header nav{gap:15px}
+ .editorial-header nav{gap:10px;font-size:9px}
+}
