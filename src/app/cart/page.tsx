@@ -31,7 +31,7 @@ export default function CartPage() {
     try {
       const response = await fetch("/api/orders", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name, phone, pickup, notes, items }) });
       const result = await response.json();
-      if (!response.ok) { setError(result.error || "We could not save your order request."); setSaving(false); return; }
+      if (!response.ok) { if(whatsappWindow) whatsappWindow.close(); setError(result.error || "We could not save your order request."); setSaving(false); return; }
       savedOrderNumber = result.order?.order_number ?? null;
       setOrderNumber(savedOrderNumber);
     } catch { if(whatsappWindow) whatsappWindow.close(); setError("We could not connect to the order system. Please try again."); setSaving(false); return; }
@@ -94,7 +94,7 @@ export default function CartPage() {
           <p className="checkout-note">This sends an order request, not a confirmed booking. The team will confirm item availability, any applicable charges, collection time and payment arrangements.</p>
           {error && <p className="form-error" role="alert">{error}</p>}
           {sent && <div className="order-confirmation" role="status"><span>✓</span><div><strong>Order request saved</strong><p>{orderNumber? `Your reference is #${orderNumber}. `:""}Please send the prepared WhatsApp message so our team can confirm your order.</p></div></div> }
-          <button className="button button-dark checkout-submit" type="submit">{saving ? "Saving your order…" : sent ? "Send another request" : "Continue to WhatsApp"} <ArrowRight size={16}/></button>
+          <button className="button button-dark checkout-submit" type="submit" disabled={saving||sent}>{saving ? "Saving your order…" : sent ? "Request saved" : "Continue to WhatsApp"} <ArrowRight size={16}/></button>
           <p className="checkout-channel">Your order is saved to the staff dashboard first. WhatsApp then opens so you can send the order to the team.</p>
         </form>
       </aside>
