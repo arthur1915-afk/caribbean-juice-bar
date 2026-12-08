@@ -69,7 +69,7 @@ export default function AdminPage(){
  },[orders,reportRange,reportFrom,reportTo]);
  function exportReport(){
   const rows=[["Order number","Date received (Malaysia)","Time received (Malaysia)","Customer","Phone","Collection time","Amount (MYR)","Status","Items"],...report.selected.map(o=>[String(o.order_number),dateKey(o.created_at),new Date(o.created_at).toLocaleTimeString("en-MY",{timeZone:"Asia/Kuala_Lumpur"}),o.customer_name,o.customer_phone,dt(o.pickup_at),String(o.subtotal),o.status,(o.items||[]).map(i=>i.qty+" x "+i.name).join("; ")])];
-  const csv=rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\\r\\n");
+  const csv="\uFEFF"+rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
   const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8;"}));const link=document.createElement("a");link.href=url;link.download="caribbean-orders-"+report.from+"-to-"+report.to+".csv";link.click();URL.revokeObjectURL(url);
  }
  const field=(key:string,label:string,type="text",wide=false)=> <label className={wide?"admin-field wide":"admin-field"} key={key}>{label}{type==="textarea"?<textarea value={form[key]??""} onChange={e=>setForm(v=>({...v,[key]:e.target.value}))} rows={4}/>:type==="checkbox"?<input type="checkbox" checked={!!form[key]} onChange={e=>setForm(v=>({...v,[key]:e.target.checked}))}/>:<input type={type} step={type==="number"?"0.01":undefined} value={form[key]??""} onChange={e=>setForm(v=>({...v,[key]:type==="number"?e.target.value:e.target.value}))}/>}</label>;
