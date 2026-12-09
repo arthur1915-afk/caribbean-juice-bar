@@ -15,8 +15,10 @@ export async function GET(request: NextRequest) {
   if (!validTable(table)) return NextResponse.json({ error: "Unknown content section." }, { status: 400 });
   const orderColumn = table === "site_content" ? "content_key" : "sort_order";
   let query = auth.db.from(table).select("*");
-  if (table !== "site_content") query = query.order(orderColumn, { ascending: true }).order("created_at", { ascending: false });
-  else query = query.order(orderColumn, { ascending: true });
+  // Only order by the stable display column. Some older menu_items tables do
+  // not have created_at, and ordering by a missing column prevents the menu
+  // from loading before the default-item import can even run.
+  query = query.order(orderColumn, { ascending: true });
   let { data, error } = await query.limit(500);
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
   // The original customer menu was hard-coded. Ensure every original item has
@@ -27,7 +29,7 @@ export async function GET(request: NextRequest) {
     if (missing.length) {
       const { error: seedError } = await auth.db.from("menu_items").insert(missing);
       if (seedError) return NextResponse.json({ error: "Could not initialise missing menu items: " + seedError.message }, { status: 500 });
-      const refreshed = await auth.db.from("menu_items").select("*").order("sort_order", { ascending: true }).order("created_at", { ascending: false }).limit(500);
+      const refreshed = await auth.db.from("menu_items").select("*").order("sort_order", { ascending: true }).limit(500);
       if (refreshed.error) return NextResponse.json({ error: refreshed.error.message }, { status: 500 });
       data = refreshed.data || [];
     }
