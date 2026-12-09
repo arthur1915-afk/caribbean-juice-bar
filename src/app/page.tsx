@@ -7,7 +7,7 @@ const hours=[["Monday","3pm – 10pm"],["Tuesday","3pm – 10pm"],["Wednesday","
 
 export default function Home(){return <main className="home-redesign">
 <div className="topline">SLOW DOWN <span>✳</span> FUEL UP <span>✳</span> ENJOY THE MOMENT</div>
-<header className="site-header"><Link href="/" className="wordmark"><BrandLogo/></Link><nav aria-label="Main navigation"><a href="#story">Our place</a><Link href="/menu">Menu</Link><a href="#boutique">Boutique</a><Link href="/gallery">Gallery</Link><Link href="/events">Events</Link><Link href="/collaborations">Collaborations</Link><a href="#visit">Find us</a></nav><div className="header-actions"><CartLink/><Link className="header-cta" href="/menu">Explore menu <ArrowUpRight size={15}/></Link></div></header>
+<header className="site-header"><Link href="/" className="wordmark"><BrandLogo/></Link><nav aria-label="Main navigation"><a href="#story">Our place</a><Link href="/menu">Menu</Link><a href="#boutique">Boutique</a><Link href="/gallery">Gallery</Link><Link href="/events">Events</Link><Link href="/collaborations">Collaborations</Link><Link href="/my-orders">My Orders</Link><a href="#visit">Find us</a></nav><div className="header-actions"><CartLink/><Link className="header-cta" href="/menu">Explore menu <ArrowUpRight size={15}/></Link></div></header>
 
 <section className="home-hero">
 <div className="home-hero-image" role="img" aria-label="Caribbean Juice Bar at Puteri Harbour"/>
