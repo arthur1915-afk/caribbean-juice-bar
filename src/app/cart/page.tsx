@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowLeft, ArrowRight, Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, Minus, Plus, ShoppingBag, Trash2, CheckCircle2 } from "lucide-react";
 import { useCart } from "../../components/cart-provider";
 import CartLink from "../../components/cart-link";
 import BrandLogo from "../../components/brand-logo";
@@ -21,31 +21,32 @@ export default function CartPage() {
 
   async function submitOrder(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (saving) return;
     if (!items.length) { setError("Your bag is empty. Add something delicious first."); return; }
     if (!name.trim() || !phone.trim() || !pickup) { setError("Please complete your name, phone number and preferred collection time."); return; }
     setSaving(true);
     setError("");
     try {
-      const paymentNotes = [notes.trim(), "Payment method: DuitNow QR", "Payment status: Awaiting staff verification"].filter(Boolean).join("\\n");
+      const paymentNotes = [notes.trim(), "Payment method: DuitNow QR", "Payment status: Awaiting staff verification"].filter(Boolean).join("\n");
       const response = await fetch("/api/orders", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, phone, pickup, notes: paymentNotes, items })
+        body: JSON.stringify({ name: name.trim(), phone: phone.trim(), pickup, notes: paymentNotes, items })
       });
-      const result = await response.json();
-      if (!response.ok) {
-        setError(result.error || "We could not save your order.");
-        setSaving(false);
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.saved || !result.order) {
+        setError(result.error || result.message || "We could not save your order. Please try again.");
         return;
       }
-      setOrderNumber(result.order?.order_number ?? null);
-      setAmountDue(subtotal);
+      setOrderNumber(result.order.order_number ?? null);
+      setAmountDue(items.reduce((sum, item) => sum + Number(item.price) * item.qty, 0));
       setPaymentStep(true);
       clearCart();
     } catch {
-      setError("We could not connect to the order system. Please try again.");
+      setError("We could not connect to the order system. Please check your connection and try again.");
+    } finally {
+      setSaving(false);
     }
-    setSaving(false);
   }
 
   return <main className="cart-page">
@@ -54,15 +55,31 @@ export default function CartPage() {
       <nav><Link href="/#story">Our story</Link><Link href="/menu">Menu</Link><Link href="/#boutique">Boutique</Link><Link href="/#visit">Find us</Link></nav>
       <div className="header-actions"><CartLink/></div>
     </header>
-    <section className="cart-hero cart-hero-premium"><span className="kicker">MADE FRESH, JUST FOR YOU</span><h1>Your <em>bag.</em></h1><p>One step closer to something delicious by the water.</p><div className="checkout-steps"><span className="active">01 <b>Your selection</b></span><i/><span>02 <b>Collection details</b></span><i/><span className="active">03 <b>Payment</b></span></div></section>
-    {paymentStep ? <section className="cart-layout"><div className="checkout-card payment-success-card"><span className="kicker">ORDER RECEIVED</span><h2>Your order is with our team.</h2><p>Reference {orderNumber ? `#${orderNumber}` : "saved"} · Payment is awaiting staff verification.</p><div className="subtotal-row payment-total-row"><span>Amount to pay</span><strong>RM {amountDue.toFixed(2)}</strong></div><p>Scan this Caribbean Juice Bar DuitNow QR using your banking app. Enter the exact amount shown above before confirming the transfer.</p><div className="duitnow-qr-wrap"><img src="/images/duitnow-caribbean-qr.svg" alt="Caribbean Juice Bar DuitNow QR code" /></div><p className="checkout-note">Please make sure the recipient shown in your banking app is Caribbean Juice Bar. This static QR does not fill in the amount automatically, so enter RM {amountDue.toFixed(2)} manually. Your order is visible to our staff, but payment is not marked as received until they verify it.</p><Link className="button button-dark checkout-submit" href="/menu">Back to menu <ArrowRight size={16}/></Link></div></section> : !hydrated ? <div className="cart-loading">Loading your bag…</div> : items.length === 0 ? <section className="empty-cart"><ShoppingBag size={35}/><h2>Your bag is taking a little break.</h2><p>Explore the menu and add something fresh.</p><Link className="button button-dark" href="/menu">Explore the menu <ArrowRight size={16}/></Link></section> :
+    <section className="cart-hero cart-hero-premium">
+      <span className="kicker">MADE FRESH, JUST FOR YOU</span>
+      <h1>Your <em>bag.</em></h1>
+      <p>{paymentStep ? "Complete your DuitNow transfer to pay for your order." : "One step closer to something delicious by the water."}</p>
+      <div className="checkout-steps"><span className={!paymentStep ? "active" : ""}>01 <b>Your selection</b></span><i/><span className={!paymentStep ? "active" : ""}>02 <b>Collection details</b></span><i/><span className={paymentStep ? "active" : ""}>03 <b>Payment</b></span></div>
+    </section>
+    {paymentStep ? <section className="cart-layout">
+      <div className="checkout-card payment-success-card">
+        <span className="kicker"><CheckCircle2 size={15} style={{display:"inline",verticalAlign:"middle"}}/> ORDER RECEIVED</span>
+        <h2>Your order is with our team.</h2>
+        <p>Reference {orderNumber ? `#${orderNumber}` : "saved"} · Payment is awaiting staff verification.</p>
+        <div className="subtotal-row payment-total-row"><span>Amount to pay</span><strong>RM {amountDue.toFixed(2)}</strong></div>
+        <p>Scan the DuitNow QR below using your banking app. Enter the exact amount shown above.</p>
+        <div className="duitnow-qr-wrap"><img src="/images/duitnow-caribbean-qr.svg" alt="Caribbean Juice Bar DuitNow QR code"/></div>
+        <p className="checkout-note">Check that the recipient shown in your banking app is CARIBBEAN before confirming. This is a static QR, so enter RM {amountDue.toFixed(2)} manually. Your order is already in the staff dashboard, but payment remains pending until staff verify the transfer.</p>
+        <Link className="button button-dark checkout-submit" href="/menu">Back to menu <ArrowRight size={16}/></Link>
+      </div>
+    </section> : !hydrated ? <div className="cart-loading">Loading your bag…</div> : items.length === 0 ? <section className="empty-cart"><ShoppingBag size={35}/><h2>Your bag is taking a little break.</h2><p>Explore the menu and add something fresh.</p><Link className="button button-dark" href="/menu">Explore the menu <ArrowRight size={16}/></Link></section> :
     <section className="cart-layout">
       <div className="cart-items">
         <div className="cart-section-heading"><h2>Your selection</h2><span>{items.reduce((n,item)=>n+item.qty,0)} items</span></div>
         {items.map(item=><article className="cart-item" key={item.id}>
           <div className="cart-item-art">{item.image ? <img src={item.image} alt={item.name}/> : <span>✳</span>}</div>
           <div className="cart-item-copy"><small>{item.category}</small><h3>{item.name}</h3><strong>RM {item.price.toFixed(2)}</strong>
-            <div className="quantity-control"><button aria-label={`Remove one ${item.name}`} onClick={()=>setQuantity(item.id,item.qty-1)}><Minus size={13}/></button><span>{item.qty}</span><button aria-label={`Add one ${item.name}`} onClick={()=>setQuantity(item.id,item.qty+1)}><Plus size={13}/></button><button className="remove-item" onClick={()=>removeItem(item.id)} aria-label={`Remove ${item.name}`}><Trash2 size={14}/></button></div>
+            <div className="quantity-control"><button type="button" aria-label={`Remove one ${item.name}`} onClick={()=>setQuantity(item.id,item.qty-1)}><Minus size={13}/></button><span>{item.qty}</span><button type="button" aria-label={`Add one ${item.name}`} onClick={()=>setQuantity(item.id,item.qty+1)}><Plus size={13}/></button><button type="button" className="remove-item" onClick={()=>removeItem(item.id)} aria-label={`Remove ${item.name}`}><Trash2 size={14}/></button></div>
           </div><strong className="cart-line-total">RM {(item.price*item.qty).toFixed(2)}</strong>
         </article>)}
         <Link className="continue-shopping" href="/menu"><ArrowLeft size={14}/> Continue browsing</Link>
@@ -72,17 +89,16 @@ export default function CartPage() {
         <form onSubmit={submitOrder}>
           <label>Your name<input value={name} onChange={e=>setName(e.target.value)} placeholder="Name for the order" required/></label>
           <label>Mobile number<input value={phone} onChange={e=>setPhone(e.target.value)} placeholder="+60…" type="tel" required/></label>
-          <label>Preferred collection date & time<input value={pickup} onChange={e=>setPickup(e.target.value)} type="datetime-local" required/><small className="field-hint">Choose when you would like to collect. Our team will confirm the time.</small></label>
+          <label>Preferred collection date & time<input value={pickup} onChange={e=>setPickup(e.target.value)} type="datetime-local" min={new Date().toISOString().slice(0,16)} required/><small className="field-hint">Choose when you would like to collect. Our team will confirm the time.</small></label>
           <label>Anything we should know? <span className="optional-label">Optional</span><textarea value={notes} onChange={e=>setNotes(e.target.value)} placeholder="Allergies, preferences or order notes" rows={3}/></label>
           <div className="subtotal-row"><span>Items subtotal</span><strong>RM {subtotal.toFixed(2)}</strong></div>
-          <p className="checkout-note">This sends an order request, not a confirmed booking. The team will confirm item availability, any applicable charges, collection time and payment arrangements.</p>
+          <p className="checkout-note">Your order will be sent to our staff when you continue. Payment is not confirmed until our team verifies your transfer.</p>
           {error && <p className="form-error" role="alert">{error}</p>}
-          
-          <button className="button button-dark checkout-submit" type="submit" disabled={saving||sent}>{saving ? "Submitting order…" : "Place order & proceed to payment"} <ArrowRight size={16}/></button>
-          <p className="checkout-channel">Your order will be sent directly to our staff dashboard. DuitNow payment details appear after you submit.</p>
+          <button className="button button-dark checkout-submit" type="submit" disabled={saving}>{saving ? "Submitting order…" : "Place order & proceed to payment"} <ArrowRight size={16}/></button>
+          <p className="checkout-channel">After your order is saved, the next screen will show the DuitNow QR and exact amount.</p>
         </form>
       </aside>
     </section>}
-    <footer className="footer"><Link href="/" className="wordmark footer-mark"><BrandLogo/></Link><p>Slow down. Fuel up. Enjoy the moment.</p><div className="footer-links"><a href={`mailto:${BUSINESS_EMAIL}`}>Email us</a></div><small>© {new Date().getFullYear()} Caribbean Juice Bar · Sandy Beach, Puteri Harbour</small></footer>
+    <footer className="footer"><Link href="/" className="wordmark footer-mark"><BrandLogo/></Link><p>Slow down. Fuel up. Enjoy the moment.</p><div className="footer-links"><Link href="/contact">Contact us</Link></div><small>© {new Date().getFullYear()} Caribbean Juice Bar · Sandy Beach, Puteri Harbour</small></footer>
   </main>;
 }
