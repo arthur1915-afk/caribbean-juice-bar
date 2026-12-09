@@ -1270,3 +1270,16 @@
 .collab-contact-v2 .collab-actions a:last-child{color:#fcf5ed}
 @media(max-width:850px){.collab-hero-v2{min-height:570px;padding:65px 7% 75px;gap:4%}.collab-hero-visual{height:350px}.collab-partners-v2,.collab-opportunities{padding-left:7%;padding-right:7%}.collab-partner-grid-v2{grid-template-columns:repeat(2,minmax(0,1fr))}.collab-opportunity-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.collab-opportunity-grid article:nth-child(2){border-right:0}.collab-opportunity-grid article:nth-child(-n+2){border-bottom:1px solid #e0d7cf}.collab-opportunity-grid article:nth-child(3){padding-left:0}}
 @media(max-width:600px){.collab-hero-v2{grid-template-columns:1fr;gap:27px;padding:48px 6% 66px}.collab-hero-copy h1{font-size:61px;margin:20px 0 14px}.collab-hero-copy>p:not(.kicker){font-size:12px}.collab-hero-visual{height:265px;width:100%;max-width:none}.collab-hero-bottom{left:6%;right:6%;font-size:6px}.collab-statement{padding:68px 7%}.collab-statement h2{font-size:39px}.collab-partners-v2{padding:60px 5% 70px}.collab-section-heading{align-items:start}.collab-section-heading h2{font-size:43px}.collab-section-heading>span{font-size:7px}.collab-partner-grid-v2{grid-template-columns:1fr}.collab-partner-card-v2{min-height:0;padding:21px}.collab-partner-name{margin:17px 0 8px;min-height:0}.collab-partner-name h3{font-size:27px}.collab-partner-card-v2>p{margin-bottom:18px}.collab-feature{grid-template-columns:1fr}.collab-feature-image{min-height:260px;height:260px}.collab-feature-copy{padding:48px 7% 55px}.collab-opportunities{padding:60px 6% 70px}.collab-opportunity-grid article{padding:19px 13px 22px}.collab-opportunity-grid article:first-child,.collab-opportunity-grid article:nth-child(3){padding-left:0}.collab-opportunity-grid h3{font-size:18px}.collab-contact-v2{padding:68px 6% 75px}.collab-contact-v2 h2{font-size:49px}.collab-contact-v2 .collab-actions{flex-direction:column;align-items:stretch}.collab-contact-v2 .collab-actions a{justify-content:center}}
+
+
+/* Partner photography */
+.collab-partner-card-v2{padding:0 0 23px;overflow:hidden}
+.collab-partner-photo{height:205px;position:relative;overflow:hidden;background:#e8dfd5}
+.collab-partner-photo img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .55s ease}
+.collab-partner-card-v2:hover .collab-partner-photo img{transform:scale(1.045)}
+.collab-partner-photo>span{position:absolute;left:13px;bottom:13px;padding:8px 10px;background:rgba(252,249,245,.94);color:#71645c;font-size:7px;font-weight:700;letter-spacing:.13em}
+.collab-partner-card-v2 .collab-partner-name,.collab-partner-card-v2>p,.collab-partner-card-v2>a{margin-left:23px;margin-right:23px}
+.collab-partner-card-v2 .collab-partner-name{margin-top:20px}
+.collab-partner-card-v2>p{margin-bottom:20px}
+@media(max-width:850px){.collab-partner-photo{height:185px}}
+@media(max-width:600px){.collab-partner-card-v2{padding-bottom:21px}.collab-partner-photo{height:220px}.collab-partner-card-v2 .collab-partner-name,.collab-partner-card-v2>p,.collab-partner-card-v2>a{margin-left:19px;margin-right:19px}.collab-partner-card-v2 .collab-partner-name{margin-top:17px}}
