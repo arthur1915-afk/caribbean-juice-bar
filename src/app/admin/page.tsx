@@ -96,6 +96,7 @@ export default function AdminPage(){
   <aside className="admin-sidebar">
    <Link href="/" className="admin-side-brand"><BrandLogo/><span>BUSINESS PORTAL</span></Link>
    <div className="admin-side-label">WORKSPACE</div>
+   <Link href="/admin/homepage" className="admin-homepage-editor-link"><Home size={17}/><span>Homepage editor</span><ArrowLeft size={13}/></Link>
    <nav className="admin-side-nav">{sections.map(s=>{const Icon=s.icon;return <button key={s.id} className={section===s.id?"active":""} onClick={()=>{setSection(s.id);setEditing(null);setMessage("");}}><Icon size={17}/><span>{s.label}</span>{s.id==="orders"&&overview.pending.length>0&&<i>{overview.pending.length}</i>}</button>;})}</nav>
    <div className="admin-side-bottom"><div className="admin-user-chip"><span className="admin-user-avatar">{(userEmail[0]||"C").toUpperCase()}</span><div><strong>Administrator</strong><small>{userEmail}</small></div></div><button onClick={()=>void logout()} className="admin-signout"><LogOut size={16}/> Sign out</button><Link href="/" className="admin-view-site">View customer website <ArrowLeft size={14}/></Link></div>
   </aside>
