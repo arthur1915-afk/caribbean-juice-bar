@@ -4,12 +4,12 @@ import CartLink from "../../components/cart-link";
 import BrandLogo from "../../components/brand-logo";
 
 const partners = [
-  { number:"01", type:"COFFEE ROASTERY", name:"Vamos", suffix:"COFFEE ROASTERY", description:"Our supplier for locally roasted coffee and homemade cold brew, bottled plastic-free.", url:"https://www.vamoscoffeestore.com/", action:"Visit website", mark:"V" },
-  { number:"02", type:"HANDMADE JEWELRY", name:"Tangan", suffix:"JEWELRY", description:"Originated with the Malay word Tangan, meaning hand. Every piece is handmade by Malaysian artisans in small batches.", url:"https://www.instagram.com/tanganjewelry/", action:"Explore on Instagram", mark:"T" },
-  { number:"03", type:"KOMBUCHA", name:"Muunchew", suffix:"", description:"Our supplier for locally crafted kombucha — vegan, raw and glass bottled.", url:"https://www.muunchew.com/", action:"Visit website", mark:"M" },
-  { number:"04", type:"COMMUNITY MOVEMENT", name:"Trash Hero", suffix:"", description:"A movement that motivates and supports people around the world to clean up and prevent plastic waste. We are part of its bottle refill programme, with Trash Hero bottles available in store.", url:"https://trashhero.org/", action:"Discover the movement", mark:"TH" },
-  { number:"05", type:"ZERO WASTE", name:"Minus Zero", suffix:"WASTE", description:"Find a range of their zero-waste and eco-friendly products in our shop.", url:"https://www.minuszerowaste.com/", action:"Visit website", mark:"−" },
-  { number:"06", type:"DESARU COAST", name:"Desaru", suffix:"SURFARIS", description:"Experience the beach vibes along Desaru Coast with activities like surfing, skating, camping and BBQ at Desaru Beach.", url:"https://www.instagram.com/desaru_surfaris/", action:"Explore on Instagram", mark:"D" }
+  { number:"01", type:"COFFEE ROASTERY", name:"Vamos", suffix:"COFFEE ROASTERY", image:"https://1.bp.blogspot.com/-X_5ILvYUT3s/XseJQD0CuvI/AAAAAAACoM8/uwbveY7x018_1osjscl9QrewZFGOgjiJwCLcBGAsYHQ/s1600/Annotation%2B2020-05-22%2B1408191111.jpg", imageAlt:"Vamos Coffee Roastery coffee bag", description:"Our supplier for locally roasted coffee and homemade cold brew, bottled plastic-free.", url:"https://www.vamoscoffeestore.com/", action:"Visit website", mark:"V" },
+  { number:"02", type:"HANDMADE JEWELRY", name:"Tangan", suffix:"JEWELRY", image:"https://tanganjewellery.com/cdn/shop/files/IMG_4344_jpg.jpg?v=1714139534", imageAlt:"Handmade Tangan Jewellery earrings", description:"Originated with the Malay word Tangan, meaning hand. Every piece is handmade by Malaysian artisans in small batches.", url:"https://www.instagram.com/tanganjewelry/", action:"Explore on Instagram", mark:"T" },
+  { number:"03", type:"KOMBUCHA", name:"Muunchew", suffix:"", image:"https://static.wixstatic.com/media/6740d9_e97b3503d5d54242b8cc914a0991d5e7~mv2.jpg/v1/fill/w_980%2Ch_980%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/6740d9_e97b3503d5d54242b8cc914a0991d5e7~mv2.jpg", imageAlt:"Muunchew kombucha bottles", description:"Our supplier for locally crafted kombucha — vegan, raw and glass bottled.", url:"https://www.muunchew.com/", action:"Visit website", mark:"M" },
+  { number:"04", type:"COMMUNITY MOVEMENT", name:"Trash Hero", suffix:"", image:"https://static.wixstatic.com/media/5b4bfb_449b1a66f2824ac182f906d55a69a7e3~mv2.jpg/v1/fill/w_1000%2Ch_662%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01/5b4bfb_449b1a66f2824ac182f906d55a69a7e3~mv2.jpg", imageAlt:"Trash Hero beach cleanup volunteers in Langkawi", description:"A movement that motivates and supports people around the world to clean up and prevent plastic waste. We are part of its bottle refill programme, with Trash Hero bottles available in store.", url:"https://trashhero.org/", action:"Discover the movement", mark:"TH" },
+  { number:"05", type:"ZERO WASTE", name:"Minus Zero", suffix:"WASTE", image:"https://zerowastemalaysia.org/zerowaste/wp-content/uploads/2022/02/Screenshot-2020-05-23-at-4.02.24-PM.png", imageAlt:"Minus Zero Waste reusable low-waste parcel packaging", description:"Find a range of their zero-waste and eco-friendly products in our shop.", url:"https://www.minuszerowaste.com/", action:"Visit website", mark:"−" },
+  { number:"06", type:"DESARU COAST", name:"Desaru", suffix:"SURFARIS", image:"https://dh7n5x4o1fca6.cloudfront.net/api/v1/loka/download/optimize/assets_loka/attraction/desaru-surfaris/image/d4.jpg?format=jpeg&quality=85&width=1200", imageAlt:"Surfer riding a wave at Desaru Surfaris", description:"Experience the beach vibes along Desaru Coast with activities like surfing, skating, camping and BBQ at Desaru Beach.", url:"https://www.instagram.com/desaru_surfaris/", action:"Explore on Instagram", mark:"D" }
 ];
 
 const opportunities = [
@@ -54,7 +54,7 @@ export default function CollaborationsPage() {
       </div>
       <div className="collab-partner-grid-v2">
         {partners.map(partner => <article className="collab-partner-card-v2" key={partner.number}>
-          <div className="collab-partner-top"><span>{partner.number} / {partner.type}</span><span className="collab-partner-mark">{partner.mark}</span></div>
+          <div className="collab-partner-photo"><img src={partner.image} alt={partner.imageAlt} loading="lazy"/><span>{partner.number} / {partner.type}</span></div>
           <div className="collab-partner-name"><h3>{partner.name}</h3>{partner.suffix && <small>{partner.suffix}</small>}</div>
           <p>{partner.description}</p>
           <a href={partner.url} target="_blank" rel="noreferrer">{partner.action} <ArrowUpRight size={15}/></a>
