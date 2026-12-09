@@ -16,6 +16,16 @@ create table if not exists public.menu_items (
   updated_at timestamptz not null default now()
 );
 
+-- Existing installations may already have this table without a unique constraint.
+-- Remove duplicate exact names first, then enforce uniqueness for the upsert below.
+delete from public.menu_items a
+using public.menu_items b
+where a.name = b.name
+  and a.ctid > b.ctid;
+
+create unique index if not exists menu_items_name_unique_idx
+  on public.menu_items (name);
+
 alter table public.menu_items enable row level security;
 
 drop policy if exists "Public can read available menu items" on public.menu_items;
