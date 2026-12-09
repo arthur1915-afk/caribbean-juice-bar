@@ -3,55 +3,80 @@ import { ArrowUpRight, Instagram, Mail, MessageCircle, Music2, Users, Sparkles, 
 import CartLink from "../../components/cart-link";
 import BrandLogo from "../../components/brand-logo";
 
+const partners = [
+  { number:"01", type:"COFFEE ROASTERY", name:"Vamos", suffix:"COFFEE ROASTERY", description:"Our supplier for locally roasted coffee and homemade cold brew, bottled plastic-free.", url:"https://www.vamoscoffeestore.com/", action:"Visit website", mark:"V" },
+  { number:"02", type:"HANDMADE JEWELRY", name:"Tangan", suffix:"JEWELRY", description:"Originated with the Malay word Tangan, meaning hand. Every piece is handmade by Malaysian artisans in small batches.", url:"https://www.instagram.com/tanganjewelry/", action:"Explore on Instagram", mark:"T" },
+  { number:"03", type:"KOMBUCHA", name:"Muunchew", suffix:"", description:"Our supplier for locally crafted kombucha — vegan, raw and glass bottled.", url:"https://www.muunchew.com/", action:"Visit website", mark:"M" },
+  { number:"04", type:"COMMUNITY MOVEMENT", name:"Trash Hero", suffix:"", description:"A movement that motivates and supports people around the world to clean up and prevent plastic waste. We are part of its bottle refill programme, with Trash Hero bottles available in store.", url:"https://trashhero.org/", action:"Discover the movement", mark:"TH" },
+  { number:"05", type:"ZERO WASTE", name:"Minus Zero", suffix:"WASTE", description:"Find a range of their zero-waste and eco-friendly products in our shop.", url:"https://www.minuszerowaste.com/", action:"Visit website", mark:"−" },
+  { number:"06", type:"DESARU COAST", name:"Desaru", suffix:"SURFARIS", description:"Experience the beach vibes along Desaru Coast with activities like surfing, skating, camping and BBQ at Desaru Beach.", url:"https://www.instagram.com/desaru_surfaris/", action:"Explore on Instagram", mark:"D" }
+];
+
 const opportunities = [
-  { icon: Sparkles, number: "01", title: "Brand partnerships", text: "Bring your brand to Caribbean. We’re open to thoughtful product collaborations, pop-ups, sampling and creative activations that feel right for our community." },
-  { icon: CalendarDays, number: "02", title: "Events & experiences", text: "Have an idea for a music night, workshop, launch, private gathering or something a little different? Let’s make the space part of the experience." },
-  { icon: Users, number: "03", title: "Creators & community", text: "We love connecting with local creators, artists, photographers and people who bring good energy. Let’s create something worth sharing." },
-  { icon: Music2, number: "04", title: "Food, drinks & lifestyle", text: "From guest menus and tasting sessions to lifestyle and wellness concepts, we’re happy to explore collaborations that complement the Caribbean spirit." }
+  { icon:Sparkles, title:"Brand partnerships", text:"Product collaborations, pop-ups, sampling and creative activations." },
+  { icon:CalendarDays, title:"Events & experiences", text:"Music nights, workshops, launches, private gatherings and more." },
+  { icon:Users, title:"Creators & community", text:"Connect with local creators, artists, photographers and community groups." },
+  { icon:Music2, title:"Food, drinks & lifestyle", text:"Guest menus, tasting sessions and lifestyle concepts." }
 ];
 
 export default function CollaborationsPage() {
   const email = "mailto:juicebarcaribbean@gmail.com?subject=Collaboration%20with%20Caribbean%20Juice%20Bar";
-  return <main className="editorial-page collaborations-page">
+  return <main className="editorial-page collaborations-page collab-v2">
     <header className="editorial-header">
       <Link href="/" className="editorial-brand"><BrandLogo/></Link>
       <nav><Link href="/">Home</Link><Link href="/menu">Menu</Link><Link href="/gallery">Gallery</Link><Link href="/events">Events</Link><Link href="/collaborations">Collaborations</Link><CartLink/></nav>
     </header>
-    <section className="collab-hero">
-      <p className="kicker">GOOD PEOPLE. GOOD IDEAS. ✳</p>
-      <h1>Let’s make<br/><em>something happen.</em></h1>
-      <p>We’re always up for meeting good people and exploring ideas that bring the community together. If you have a collaboration in mind, we’d love to hear about it.</p>
-    </section>
-    <section className="collab-intro">
-      <div><p className="kicker">BETTER TOGETHER ✳</p><h2>Different ideas.<br/><em>Shared moments.</em></h2></div>
-      <div><p>Caribbean Juice Bar is more than a place to grab a refreshing drink. It’s a relaxed space by the water for people to connect, discover something new and enjoy the moment.</p><p>Whether you’re a brand, creator, artist, event organiser or a member of our local community, tell us what you’re thinking. We’re open to ideas that feel authentic, creative and fun.</p></div>
-    </section>
-    <section className="collab-intro">
-      <div><p className="kicker">A RECENT COLLABORATION ✳</p><h2>Food Truck Day<br/><em>with Pasta by Sin.</em></h2></div>
-      <div><p>We’re bringing a little extra flavour to the harbour with Pasta by Sin. Our Food Truck Day collaboration celebrates good food, creative local businesses and the kind of relaxed moments that bring people together.</p><p>Dates and timings will be announced through our Instagram Stories. Follow along so you don’t miss the update.</p><a className="home-text-link" href="https://www.instagram.com/caribbean.jb/" target="_blank" rel="noreferrer">Follow our updates <ArrowUpRight size={15}/></a></div>
-    </section>
-    <section className="collab-partners" aria-label="Our collaborators">
-      <div className="collab-partners-heading">
-        <p className="kicker">GOOD COMPANY ✳</p>
-        <h2>People we’re<br/><em>happy to share the table with.</em></h2>
-        <p>We’re proud to have connected with local makers, independent businesses and organisations whose ideas reflect the spirit of our community.</p>
+
+    <section className="collab-hero-v2">
+      <div className="collab-hero-copy">
+        <p className="kicker">CARIBBEAN JUICE BAR · PUTERI HARBOUR</p>
+        <h1>Good things<br/>happen <em>together.</em></h1>
+        <p>We team up with local businesses, makers and organisations who share our love for good experiences and a more thoughtful community.</p>
+        <a className="collab-hero-link" href="#our-partners">MEET OUR COLLABORATORS <span>↓</span></a>
       </div>
-      <div className="collab-partners-grid">
-        <article className="collab-partner"><span>01 / COFFEE</span><h3>Vamos Coffee Roastery</h3><p>Our supplier for locally roasted coffee and homemade cold brew, bottled plastic-free.</p><a href="https://www.vamoscoffeestore.com/" target="_blank" rel="noreferrer">Visit website <ArrowUpRight size={14}/></a></article>
-        <article className="collab-partner"><span>02 / HANDMADE</span><h3>Tangan Jewelry</h3><p>Inspired by the Malay word “Tangan”, meaning hand. Handmade by Malaysian artisans in small batches.</p><a href="https://www.instagram.com/tanganjewellery/" target="_blank" rel="noreferrer">Explore on Instagram <ArrowUpRight size={14}/></a></article>
-        <article className="collab-partner"><span>03 / KOMBUCHA</span><h3>Muunchew</h3><p>Locally crafted kombucha that is vegan and raw, served in glass bottles.</p><a href="https://www.muunchew.com/" target="_blank" rel="noreferrer">Visit website <ArrowUpRight size={14}/></a></article>
-        <article className="collab-partner"><span>04 / COMMUNITY</span><h3>Trash Hero</h3><p>A volunteer-led movement inspiring communities to clean up and prevent plastic waste. Caribbean Juice Bar has been part of its bottle refill programme.</p><a href="https://trashhero.org/" target="_blank" rel="noreferrer">Discover Trash Hero <ArrowUpRight size={14}/></a></article>
-        <article className="collab-partner"><span>05 / LOW WASTE</span><h3>Minus Zero Waste</h3><p>A range of zero-waste and eco-friendly products featured in our shop.</p><a href="https://www.minuszerowaste.com/" target="_blank" rel="noreferrer">Visit website <ArrowUpRight size={14}/></a></article>
-        <article className="collab-partner"><span>06 / DESARU COAST</span><h3>Desaru Surfaris</h3><p>Beach experiences along Desaru Coast, including surfing, skating, camping and BBQ by the beach.</p><a href="https://www.instagram.com/desaru_surfaris/" target="_blank" rel="noreferrer">Explore on Instagram <ArrowUpRight size={14}/></a></article>
+      <div className="collab-hero-visual">
+        <img src="https://static.wixstatic.com/media/67bd81_c9f9ec231db3498e982fea464d098939~mv2.jpg/v1/fill/w_1200,h_900,al_c,q_85/67bd81_c9f9ec231db3498e982fea464d098939~mv2.jpg" alt="Surfers enjoying the waves by the coast"/>
+        <span>LOCAL CONNECTIONS. SHARED VALUES.</span>
+      </div>
+      <div className="collab-hero-bottom"><span>GOOD PEOPLE, GOOD ENERGY</span><span>JOHOR · MALAYSIA</span></div>
+    </section>
+
+    <section className="collab-statement">
+      <p className="kicker">BETTER TOGETHER ✳</p>
+      <h2>Local talent. Shared values.<br/><em>A community that grows together.</em></h2>
+      <p>From locally made drinks and handmade pieces to environmental initiatives and beach experiences, these are some of the people and organisations we’re happy to be connected with.</p>
+    </section>
+
+    <section className="collab-partners-v2" id="our-partners">
+      <div className="collab-section-heading">
+        <div><p className="kicker">OUR COLLABORATORS</p><h2>Good company.</h2></div>
+        <span>01 — 06 / PARTNERS</span>
+      </div>
+      <div className="collab-partner-grid-v2">
+        {partners.map(partner => <article className="collab-partner-card-v2" key={partner.number}>
+          <div className="collab-partner-top"><span>{partner.number} / {partner.type}</span><span className="collab-partner-mark">{partner.mark}</span></div>
+          <div className="collab-partner-name"><h3>{partner.name}</h3>{partner.suffix && <small>{partner.suffix}</small>}</div>
+          <p>{partner.description}</p>
+          <a href={partner.url} target="_blank" rel="noreferrer">{partner.action} <ArrowUpRight size={15}/></a>
+        </article>)}
       </div>
     </section>
-    <section className="collab-types" aria-label="Collaboration opportunities">
-      {opportunities.map(item => <article className="collab-type" key={item.number}><span>{item.number}</span><h3>{item.title}</h3><p>{item.text}</p></article>)}
+
+    <section className="collab-feature">
+      <div className="collab-feature-image"><img src="https://static.wixstatic.com/media/67bd81_4413175270dc4e538022310f4fd13dcf~mv2.jpeg/v1/fill/w_1200,h_900,al_c,q_85/67bd81_4413175270dc4e538022310f4fd13dcf~mv2.jpeg" alt="Caribbean Juice Bar by the harbour"/></div>
+      <div className="collab-feature-copy"><p className="kicker">MADE FOR THE HARBOUR</p><h2>More than a<br/><em>place to meet.</em></h2><p>We love turning good ideas into shared experiences — from food and drink pop-ups to music, creative events and community initiatives.</p><a href="https://www.instagram.com/caribbean.jb/" target="_blank" rel="noreferrer">See what’s happening <ArrowUpRight size={15}/></a></div>
     </section>
-    <section className="collab-contact">
-      <div><p className="kicker">HAVE AN IDEA? ✳</p><h2>Let’s start with<br/><em>a conversation.</em></h2><p>Share a little about yourself, your idea and what you’d like to create together. Our team will be happy to hear from you.</p>
-        <div className="collab-actions"><a href={email}><Mail size={15}/> Send an email <ArrowUpRight size={14}/></a><a href="https://wa.me/601111456022?text=Hi%20Caribbean%20Juice%20Bar%2C%20I%27d%20like%20to%20discuss%20a%20collaboration." target="_blank" rel="noreferrer"><MessageCircle size={15}/> WhatsApp us</a></div>
-      </div>
+
+    <section className="collab-opportunities">
+      <div className="collab-section-heading"><div><p className="kicker">WAYS TO WORK TOGETHER</p><h2>Have an idea?</h2></div><span>OPEN TO GOOD IDEAS</span></div>
+      <div className="collab-opportunity-grid">{opportunities.map((item,i) => <article key={item.title}><span>0{i+1}</span><item.icon size={20}/><h3>{item.title}</h3><p>{item.text}</p></article>)}</div>
+    </section>
+
+    <section className="collab-contact-v2">
+      <p className="kicker">LET’S CREATE SOMETHING</p>
+      <h2>Your idea could be<br/><em>the next good thing.</em></h2>
+      <p>Tell us a little about yourself and what you have in mind. We’d love to hear from you.</p>
+      <div className="collab-actions"><a href={email}><Mail size={15}/> Send us an email <ArrowUpRight size={14}/></a><a href="https://wa.me/601111456022?text=Hi%20Caribbean%20Juice%20Bar%2C%20I%27d%20like%20to%20discuss%20a%20collaboration." target="_blank" rel="noreferrer"><MessageCircle size={15}/> WhatsApp us</a></div>
     </section>
     <footer className="editorial-footer"><Link href="/">← Back to Caribbean Juice Bar</Link><a href="https://www.instagram.com/caribbean.jb/" target="_blank" rel="noreferrer"><Instagram size={14}/> Follow along ↗</a></footer>
   </main>;
