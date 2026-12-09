@@ -19,14 +19,45 @@ export default function Home(){return <main className="home-redesign">
 
 <section className="home-intro" id="story"><div className="home-section-kicker">WELCOME TO CARIBBEAN <span>✳</span></div><div className="home-intro-grid"><h2>Come as you are.<br/><em>Stay for the feeling.</em></h2><div><p>A relaxed spot to recharge, catch up and enjoy something refreshing. Drop in for a juice or smoothie, share a bite, browse our little boutique or simply take in the harbour breeze.</p><Link className="home-text-link" href="/gallery">Get to know our place <ArrowUpRight size={15}/></Link></div></div></section>
 
-<section className="home-story" aria-labelledby="caribbean-story-title">
-<div className="home-story-heading"><div className="home-section-kicker">ROOTED IN THE ISLANDS <span>✳</span></div><h2 id="caribbean-story-title">Our Caribbean<br/><em>Story.</em></h2><p>At Caribbean Juice Bar, we are passionate about bringing the vibrant flavours and colours of the Caribbean to you. Our commitment to using locally sourced produce whenever possible ensures that every sip of our juices captures the essence of the islands.</p></div>
-<div className="home-story-pillars">
-<article><span>01 / COMMUNITY</span><h3>Island Community</h3><p>Our juice bar is not just a place to grab a drink; it's a community hub where locals and visitors come together to savour the taste of the tropics.</p></article>
-<article><span>02 / PLANET</span><h3>Sustainable Practices</h3><p>We are dedicated to sustainability, from our eco-friendly packaging to our support of local farmers. Enjoy our juices guilt-free, knowing that we prioritize the health of our planet.</p></article>
-<article><span>03 / QUALITY</span><h3>Pure Integrity</h3><p>We believe in transparency and honesty. Every ingredient in our juices is selected with care, ensuring that you experience the pure, unadulterated taste of nature.</p></article>
-</div>
-<div className="home-serving"><div className="home-serving-heading"><div className="home-section-kicker">FRESH FROM OUR BAR <span>✳</span></div><h2>What we're<br/><em>serving.</em></h2></div><div className="home-serving-copy"><p>At Caribbean, we offer a variety of healthy options, including vegan juices, smoothies, wellness shots, and smoothie bowls—perfect for a meal, snack, or dessert. We also provide a selection of delicious vegan snacks.</p><p>We cold-press our own juices, a method that extracts 40% more nutrients than conventional juicing techniques. Fresh batches are made daily.</p><p>Our juices contain no added sugar, and our smoothies and bowls are free of fillers like ice.</p><Link className="home-text-link" href="/menu">Explore everything on the menu <ArrowUpRight size={15}/></Link></div></div>
+<section className="home-story-v2" aria-labelledby="caribbean-story-title">
+  <div className="story-v2-top">
+    <div className="story-v2-title">
+      <div className="home-section-kicker">ROOTED IN THE ISLANDS <span>✳</span></div>
+      <h2 id="caribbean-story-title">Our Caribbean<br/><em>Story.</em></h2>
+    </div>
+    <div className="story-v2-intro">
+      <p className="story-v2-lead">A little island spirit, poured fresh in Puteri Harbour.</p>
+      <p>At Caribbean Juice Bar, we bring vibrant flavours and colour to your day. We use locally sourced produce whenever possible, choosing fresh ingredients that capture the bright, feel-good spirit of the islands.</p>
+    </div>
+  </div>
+  <div className="story-v2-gallery" aria-label="Fresh produce and Caribbean Juice Bar">
+    <div className="story-v2-photo story-v2-photo-main"><span>FRESHNESS IN EVERY POUR</span></div>
+    <div className="story-v2-photo story-v2-photo-detail"><span>MADE FOR THE MOMENT</span></div>
+    <div className="story-v2-note"><span className="story-v2-note-star">✳</span><p>Good ingredients.<br/><em>Good energy.</em></p><small>THE CARIBBEAN WAY</small></div>
+  </div>
+  <div className="story-v2-pillars">
+    <article><span>01 <i>/</i> COMMUNITY</span><h3>Island Community</h3><p>More than a place to grab a drink, we're a relaxed meeting point where locals and visitors can come together, share a moment and savour a taste of the tropics.</p></article>
+    <article><span>02 <i>/</i> PLANET</span><h3>Sustainable Practices</h3><p>We aim to make thoughtful choices, from eco-conscious packaging to supporting local producers whenever we can. Better habits make a difference.</p></article>
+    <article><span>03 <i>/</i> QUALITY</span><h3>Pure Integrity</h3><p>We believe in keeping things honest. Every ingredient is chosen with care, so the natural flavour of what goes into your glass can shine through.</p></article>
+  </div>
+  <div className="serving-v2">
+    <div className="serving-v2-visual">
+      <div className="serving-v2-photo serving-v2-photo-one"><span>JUICES & SMOOTHIES</span></div>
+      <div className="serving-v2-photo serving-v2-photo-two"><span>BOWLS & BITES</span></div>
+      <div className="serving-v2-stamp">FRESH<br/>DAILY <b>✳</b></div>
+    </div>
+    <div className="serving-v2-copy">
+      <div className="home-section-kicker">FRESH FROM OUR BAR <span>✳</span></div>
+      <h2>What we're<br/><em>serving.</em></h2>
+      <p>From vibrant vegan juices and creamy smoothies to wellness shots, smoothie bowls and delicious vegan snacks, there's something for a quick pick-me-up, a light meal or a little treat.</p>
+      <div className="serving-v2-points">
+        <div><b>01</b><span><strong>Cold-pressed, made in-house</strong><small>Our own juices, freshly prepared in daily batches.</small></span></div>
+        <div><b>02</b><span><strong>No added sugar</strong><small>Fresh flavour without adding sugar to our juices.</small></span></div>
+        <div><b>03</b><span><strong>No ice fillers</strong><small>Our smoothies and bowls are made without ice fillers.</small></span></div>
+      </div>
+      <Link className="serving-v2-link" href="/menu">EXPLORE THE MENU <ArrowUpRight size={16}/></Link>
+    </div>
+  </div>
 </section>
 
 <section className="home-menu-feature"><div className="home-menu-photo" role="img" aria-label="Fresh smoothie bowl at Caribbean Juice Bar"/><div className="home-menu-copy"><div className="home-section-kicker">FRESH FLAVOURS, GOOD MOOD <span>✳</span></div><h2>A little colour.<br/><em>A lot of goodness.</em></h2><p>Explore refreshing juices, smoothies, wellness shots, smoothie bowls, mocktails and tasty bites. Made for a quick pick-me-up or a slow afternoon.</p><div className="home-menu-tags"><span>JUICES & SMOOTHIES</span><span>BOWLS & BITES</span><span>MOCKTAILS</span></div><Link className="home-button-dark" href="/menu">Discover the menu <ArrowRight size={16}/></Link></div></section>
