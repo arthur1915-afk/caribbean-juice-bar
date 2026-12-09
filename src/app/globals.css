@@ -1329,3 +1329,25 @@
 .track-auto-refresh{font-size:10px;color:var(--muted);margin:18px 0}
 .track-cancelled{padding:20px;background:#fff0f0;color:#8d2525}.track-complete-note{padding:16px;background:#f0f6ef;font-size:12px}
 @media(max-width:600px){.track-hero{padding:50px 7%}.track-content{margin:30px auto 60px}.track-result-head{display:block}.track-refresh{margin-top:10px}}
+
+
+/* Homepage story and product philosophy */
+.home-story{padding:96px 9% 100px;background:#f5eee7;color:#221a43}
+.home-story-heading{display:grid;grid-template-columns:.85fr 1.15fr;column-gap:9%;align-items:end}
+.home-story-heading .home-section-kicker{grid-column:1/-1;margin-bottom:20px}
+.home-story-heading h2,.home-serving-heading h2{margin:0;font:500 clamp(48px,6vw,76px)/.98 var(--serif);letter-spacing:-.05em}
+.home-story-heading h2 em,.home-serving-heading h2 em{color:#98765f;font-weight:400}
+.home-story-heading>p{max-width:570px;margin:0 0 5px;color:#706979;font-size:13px;line-height:2}
+.home-story-pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:62px;border-top:1px solid #d9cec4;border-bottom:1px solid #d9cec4}
+.home-story-pillars article{padding:27px 28px 30px 0;border-right:1px solid #d9cec4}
+.home-story-pillars article+article{padding-left:28px}
+.home-story-pillars article:last-child{border-right:0}
+.home-story-pillars article>span{color:#98765f;font-size:8px;font-weight:700;letter-spacing:.16em}
+.home-story-pillars h3{margin:23px 0 11px;font:500 27px/1.1 var(--serif)}
+.home-story-pillars p,.home-serving-copy p{margin:0;color:#706979;font-size:11px;line-height:1.95}
+.home-serving{display:grid;grid-template-columns:.85fr 1.15fr;gap:9%;padding-top:86px}
+.home-serving-heading h2{font-size:clamp(44px,5.5vw,68px)}
+.home-serving-copy{max-width:600px}
+.home-serving-copy p+p{margin-top:15px}
+.home-serving-copy .home-text-link{margin-top:23px}
+@media(max-width:760px){.home-story{padding:70px 7% 75px}.home-story-heading{grid-template-columns:1fr;gap:18px}.home-story-heading .home-section-kicker{margin-bottom:0}.home-story-pillars{grid-template-columns:1fr;margin-top:42px}.home-story-pillars article,.home-story-pillars article+article{padding:22px 0;border-right:0;border-bottom:1px solid #d9cec4}.home-story-pillars article:last-child{border-bottom:0}.home-story-pillars h3{margin:13px 0 8px}.home-serving{grid-template-columns:1fr;gap:20px;padding-top:58px}}
