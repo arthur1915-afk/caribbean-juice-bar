@@ -20,10 +20,19 @@ alter table public.site_content
   add column if not exists updated_at timestamptz not null default now();
 
 -- Remove duplicate keys before enforcing one row per setting.
-delete from public.site_content a
-using public.site_content b
-where a.content_key = b.content_key
-  and a.ctid < b.ctid;
+delete from public.site_content
+where ctid in (
+  select row_ctid
+  from (
+    select ctid as row_ctid,
+           row_number() over (
+             partition by content_key
+             order by updated_at desc nulls last, created_at desc nulls last, ctid desc
+           ) as row_number
+    from public.site_content
+  ) ranked
+  where row_number > 1
+);
 
 create unique index if not exists site_content_content_key_unique_idx
   on public.site_content (content_key);
