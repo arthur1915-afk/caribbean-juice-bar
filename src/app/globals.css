@@ -1531,3 +1531,13 @@
 .admin-content-item-actions .admin-delete-button{display:inline-flex;align-items:center;gap:6px;border-color:#e5caca;color:#9a3d3d}
 .admin-content-item-actions button:hover{background:#f5eee7}
 @media(max-width:650px){.admin-menu-image-editor{padding:12px}.admin-menu-image-preview{height:190px}}
+
+
+.admin-menu-filter{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:18px 0;padding:15px 18px;background:#fffdfa;border:1px solid #e7ded5}
+.admin-menu-filter label{display:grid;gap:7px;color:#51465b;font-size:10px;font-weight:700}
+.admin-menu-filter select{min-width:220px;padding:11px 34px 11px 12px;border:1px solid #d9cec4;background:#fcfaf7;color:#29213f;font:11px var(--sans)}
+.admin-menu-filter>span{color:#81777d;font-size:10px}
+.admin-stock-toggle{min-width:125px}
+.admin-stock-toggle.is-in-stock{border-color:#b7d4bd;background:#edf6ee;color:#28623b}
+.admin-stock-toggle.is-out-of-stock{border-color:#e5caca;background:#f9eded;color:#963b3b}
+@media(max-width:600px){.admin-menu-filter{align-items:stretch;flex-direction:column}.admin-menu-filter select{width:100%;min-width:0}}
