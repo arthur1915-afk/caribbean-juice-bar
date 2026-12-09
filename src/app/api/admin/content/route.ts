@@ -1,5 +1,6 @@
 import { defaultMenuItems } from "../../../../lib/default-menu-items";
 import { NextRequest, NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { verifyAdmin } from "../../../../lib/admin-server";
 
 export const dynamic = "force-dynamic";
@@ -61,6 +62,8 @@ export async function PUT(request: NextRequest) {
     if (error) return NextResponse.json({ error: "Could not save " + entry.content_key + ": " + error.message }, { status: 500 });
     results.push(data);
   }
+  // Invalidate the public homepage after every successful content publish.
+  revalidatePath("/");
   return NextResponse.json({ items: results });
 }
 export async function POST(request: NextRequest) {
