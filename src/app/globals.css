@@ -1294,3 +1294,13 @@
 .duitnow-qr-wrap{width:min(100%,340px);margin:24px auto;padding:14px;background:#fff;border:1px solid #eee;border-radius:18px}
 .duitnow-qr-wrap img{display:block;width:100%;height:auto}
 .payment-success-card .checkout-submit{display:inline-flex;width:auto;margin:18px auto 0;text-decoration:none}
+
+
+.admin-new-order-alert{position:fixed;z-index:1000;top:16px;left:50%;transform:translateX(-50%);width:min(760px,calc(100% - 28px));display:flex;align-items:center;gap:13px;padding:16px 18px;background:#221a43;color:#fff;border:2px solid #ed2d70;box-shadow:0 12px 40px #160e2c55;border-radius:12px;font-size:13px}
+.admin-new-order-alert strong{color:#ff8ab1;letter-spacing:.1em;font-size:11px;white-space:nowrap}
+.admin-new-order-alert>span:nth-of-type(2){flex:1}
+.admin-new-order-alert button{border:1px solid #ffffff70;background:transparent;color:#fff;padding:8px 11px;cursor:pointer;border-radius:6px}
+.admin-new-order-alert button:last-child{border:0;font-size:22px;padding:2px 7px}
+.admin-new-order-pulse{color:#ff4d87;font-size:17px;animation:admin-order-pulse 1s infinite}
+@keyframes admin-order-pulse{50%{opacity:.25;transform:scale(.8)}}
+@media(max-width:600px){.admin-new-order-alert{top:8px;flex-wrap:wrap;gap:8px;padding:12px}.admin-new-order-alert strong{font-size:10px}.admin-new-order-alert>span:nth-of-type(2){flex-basis:100%;order:3}}
