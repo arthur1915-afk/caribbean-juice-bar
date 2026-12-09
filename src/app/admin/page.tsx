@@ -1,5 +1,5 @@
 "use client";
-import {useCallback,useEffect,useMemo,useState,type FormEvent} from "react";
+import {useCallback,useEffect,useMemo,useRef,useState,type FormEvent} from "react";
 import Link from "next/link";
 import BrandLogo from "../../components/brand-logo";
 import {getSupabaseBrowserClient} from "../../lib/supabase-browser";
@@ -23,12 +23,29 @@ export default function AdminPage(){
  const[orders,setOrders]=useState<Order[]>([]);const[ordersComplete,setOrdersComplete]=useState(true);const[filter,setFilter]=useState("all");const[q,setQ]=useState("");
  const[section,setSection]=useState<Section>("overview");const[items,setItems]=useState<Item[]>([]);const[reportRange,setReportRange]=useState("today");const[reportFrom,setReportFrom]=useState(todayMY());const[reportTo,setReportTo]=useState(todayMY());const[form,setForm]=useState<Record<string,any>>(emptyItem("menu_items"));const[editing,setEditing]=useState<string|null>(null);
  const[loading,setLoading]=useState(false);const[saving,setSaving]=useState(false);const[uploading,setUploading]=useState(false);const[message,setMessage]=useState("");
+ const[newOrderAlert,setNewOrderAlert]=useState("");
+ const knownOrderIds=useRef<Set<string>|null>(null);
+ const audioContextRef=useRef<AudioContext|null>(null);
+ const alertTimeoutRef=useRef<ReturnType<typeof setTimeout>|null>(null);
+ function unlockOrderSound(){
+  try{const AudioContextClass=window.AudioContext||(window as any).webkitAudioContext;if(!AudioContextClass)return;const ctx=new AudioContextClass();audioContextRef.current=ctx;void ctx.resume();}catch{}
+ }
+ function playOrderAlert(){
+  const ctx=audioContextRef.current;if(!ctx||ctx.state!=="running")return;
+  const start=ctx.currentTime;
+  [0,0.42,0.84,1.26].forEach((offset,index)=>{const osc=ctx.createOscillator();const gain=ctx.createGain();osc.type="sine";osc.frequency.setValueAtTime(index%2?880:660,start+offset);gain.gain.setValueAtTime(0.0001,start+offset);gain.gain.exponentialRampToValueAtTime(0.8,start+offset+0.025);gain.gain.exponentialRampToValueAtTime(0.0001,start+offset+0.34);osc.connect(gain);gain.connect(ctx.destination);osc.start(start+offset);osc.stop(start+offset+0.36);});
+ }
  const token=useCallback(async()=>{const{data:{session}}=await supabase?.auth.getSession()??{data:{session:null}};return session?.access_token||""},[supabase]);
- const loadOrders=useCallback(async()=>{if(!supabase)return false;setLoading(true);try{const t=await token();if(!t){setUserEmail("");setMessage("Your session has expired. Please sign in again.");setLoading(false);return false;}const r=await fetch("/api/admin/orders",{headers:{Authorization:`Bearer ${t}`}});const j=await r.json().catch(()=>({}));if(!r.ok){setMessage(j.error||"Unable to verify administrator access.");setUserEmail("");setLoading(false);return false;}setOrders(j.orders||[]);setOrdersComplete(j.isComplete!==false);setUserEmail((await supabase.auth.getUser()).data.user?.email||"");setMessage("");setLoading(false);return true;}catch{setMessage("Could not connect to the admin service. Please try again.");setLoading(false);return false;}},[supabase,token]);
+ const loadOrders=useCallback(async()=>{if(!supabase)return false;setLoading(true);try{const t=await token();if(!t){setUserEmail("");setMessage("Your session has expired. Please sign in again.");setLoading(false);return false;}const r=await fetch("/api/admin/orders",{headers:{Authorization:`Bearer ${t}`}});const j=await r.json().catch(()=>({}));if(!r.ok){setMessage(j.error||"Unable to verify administrator access.");setUserEmail("");setLoading(false);return false;}const incoming=(j.orders||[]) as Order[];
+ const incomingIds=new Set(incoming.map((o:Order)=>o.id));
+ if(knownOrderIds.current){const fresh=incoming.filter((o:Order)=>!knownOrderIds.current!.has(o.id));if(fresh.length){const newest=fresh[0];setNewOrderAlert(`New order #${newest.order_number} from ${newest.customer_name} · ${money(Number(newest.subtotal)||0)}`);playOrderAlert();if(alertTimeoutRef.current)clearTimeout(alertTimeoutRef.current);alertTimeoutRef.current=setTimeout(()=>setNewOrderAlert(""),12000);}}
+ knownOrderIds.current=incomingIds;
+ setOrders(incoming);setOrdersComplete(j.isComplete!==false);setUserEmail((await supabase.auth.getUser()).data.user?.email||"");setMessage("");setLoading(false);return true;}catch{setMessage("Could not connect to the admin service. Please try again.");setLoading(false);return false;}},[supabase,token]);
  const loadItems=useCallback(async()=>{if(!supabase||section==="orders"||section==="overview"||section==="reports")return;setLoading(true);const t=await token();const r=await fetch("/api/admin/content?table="+section,{headers:{Authorization:`Bearer ${t}`}});const j=await r.json();if(!r.ok)setMessage(j.error||"Unable to load content.");else{setItems(j.items||[]);setMessage("");}setLoading(false);},[supabase,section,token]);
  useEffect(()=>{void loadOrders();},[loadOrders]);
+ useEffect(()=>{if(!userEmail)return;const timer=window.setInterval(()=>{void loadOrders();},8000);return()=>window.clearInterval(timer);},[userEmail,loadOrders]);
  useEffect(()=>{if(userEmail&&section!=="orders"&&section!=="overview"&&section!=="reports")void loadItems();},[userEmail,section,loadItems]);
- async function login(e:FormEvent<HTMLFormElement>){e.preventDefault();if(!supabase){setMessage("Supabase is not configured. Check the URL and anon key in Vercel.");return;}setLoading(true);setMessage("");const{error}=await supabase.auth.signInWithPassword({email:email.trim(),password});if(error){setMessage(error.message);setLoading(false);return;}setPassword("");const authorised=await loadOrders();if(!authorised){await supabase.auth.signOut();setUserEmail("");}}
+ async function login(e:FormEvent<HTMLFormElement>){e.preventDefault();unlockOrderSound();if(!supabase){setMessage("Supabase is not configured. Check the URL and anon key in Vercel.");return;}setLoading(true);setMessage("");const{error}=await supabase.auth.signInWithPassword({email:email.trim(),password});if(error){setMessage(error.message);setLoading(false);return;}setPassword("");const authorised=await loadOrders();if(!authorised){await supabase.auth.signOut();setUserEmail("");}}
  async function logout(){await supabase?.auth.signOut();setOrders([]);setItems([]);setUserEmail("");setSection("overview");}
  async function setStatus(id:string,status:Order["status"]){const t=await token();const r=await fetch("/api/admin/orders",{method:"PATCH",headers:{"Content-Type":"application/json",Authorization:`Bearer ${t}`},body:JSON.stringify({id,status})});const j=await r.json();if(!r.ok)setMessage(j.error||"Could not update order.");else setOrders(old=>old.map(o=>o.id===id?j.order:o));}
  function startEdit(item?:Item){setEditing(item?.id||"new");setForm(item?{...item}:emptyItem(section));}
