@@ -30,6 +30,21 @@ export default function CollaborationsPage() {
       <div><p className="kicker">A RECENT COLLABORATION ✳</p><h2>Food Truck Day<br/><em>with Pasta by Sin.</em></h2></div>
       <div><p>We’re bringing a little extra flavour to the harbour with Pasta by Sin. Our Food Truck Day collaboration celebrates good food, creative local businesses and the kind of relaxed moments that bring people together.</p><p>Dates and timings will be announced through our Instagram Stories. Follow along so you don’t miss the update.</p><a className="home-text-link" href="https://www.instagram.com/caribbean.jb/" target="_blank" rel="noreferrer">Follow our updates <ArrowUpRight size={15}/></a></div>
     </section>
+    <section className="collab-partners" aria-label="Our collaborators">
+      <div className="collab-partners-heading">
+        <p className="kicker">GOOD COMPANY ✳</p>
+        <h2>People we’re<br/><em>happy to share the table with.</em></h2>
+        <p>We’re proud to have connected with local makers, independent businesses and organisations whose ideas reflect the spirit of our community.</p>
+      </div>
+      <div className="collab-partners-grid">
+        <article className="collab-partner"><span>01 / COFFEE</span><h3>Vamos Coffee Roastery</h3><p>Our supplier for locally roasted coffee and homemade cold brew, bottled plastic-free.</p><a href="https://www.vamoscoffeestore.com/" target="_blank" rel="noreferrer">Visit website <ArrowUpRight size={14}/></a></article>
+        <article className="collab-partner"><span>02 / HANDMADE</span><h3>Tangan Jewelry</h3><p>Inspired by the Malay word “Tangan”, meaning hand. Handmade by Malaysian artisans in small batches.</p><a href="https://www.instagram.com/tanganjewellery/" target="_blank" rel="noreferrer">Explore on Instagram <ArrowUpRight size={14}/></a></article>
+        <article className="collab-partner"><span>03 / KOMBUCHA</span><h3>Muunchew</h3><p>Locally crafted kombucha that is vegan and raw, served in glass bottles.</p><a href="https://www.muunchew.com/" target="_blank" rel="noreferrer">Visit website <ArrowUpRight size={14}/></a></article>
+        <article className="collab-partner"><span>04 / COMMUNITY</span><h3>Trash Hero</h3><p>A volunteer-led movement inspiring communities to clean up and prevent plastic waste. Caribbean Juice Bar has been part of its bottle refill programme.</p><a href="https://trashhero.org/" target="_blank" rel="noreferrer">Discover Trash Hero <ArrowUpRight size={14}/></a></article>
+        <article className="collab-partner"><span>05 / LOW WASTE</span><h3>Minus Zero Waste</h3><p>A range of zero-waste and eco-friendly products featured in our shop.</p><a href="https://www.minuszerowaste.com/" target="_blank" rel="noreferrer">Visit website <ArrowUpRight size={14}/></a></article>
+        <article className="collab-partner"><span>06 / DESARU COAST</span><h3>Desaru Surfaris</h3><p>Beach experiences along Desaru Coast, including surfing, skating, camping and BBQ by the beach.</p><a href="https://www.instagram.com/desaru_surfaris/" target="_blank" rel="noreferrer">Explore on Instagram <ArrowUpRight size={14}/></a></article>
+      </div>
+    </section>
     <section className="collab-types" aria-label="Collaboration opportunities">
       {opportunities.map(item => <article className="collab-type" key={item.number}><span>{item.number}</span><h3>{item.title}</h3><p>{item.text}</p></article>)}
     </section>
