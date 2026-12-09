@@ -1389,3 +1389,9 @@
 .my-order-track{display:flex;align-items:center;justify-content:space-between;padding-top:13px;border-top:1px solid #eee7e0;color:#29213f;font-size:10px;font-weight:700}
 .my-order-track:hover{color:#98765f}
 @media(max-width:600px){.my-orders-hero{padding:48px 7%}.my-orders-content{margin:30px auto 60px}.my-orders-list-heading{align-items:start;flex-direction:column}.my-order-card{padding:19px}.my-order-top{flex-direction:column}.my-order-status{align-self:flex-start}}
+
+
+.home-orders-cta{display:inline-flex;align-items:center;gap:7px;padding:10px 12px;border:1px solid #bba895;color:#29213f;font-size:10px;font-weight:700;white-space:nowrap}
+.home-orders-cta:hover{background:#f5eee7}
+@media(max-width:800px){.home-orders-cta{padding:8px 9px;font-size:9px;gap:4px}.home-redesign .header-actions{gap:8px}}
+@media(max-width:600px){.home-orders-cta{font-size:8px;padding:7px 7px}.home-redesign .site-header{gap:7px}.home-redesign .site-header nav{gap:9px}.home-redesign .site-header nav a{font-size:9px}}
