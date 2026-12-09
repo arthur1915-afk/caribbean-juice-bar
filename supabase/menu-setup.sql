@@ -39,7 +39,8 @@ grant all on public.menu_items to service_role;
 
 insert into public.menu_items
   (name, category, description, price, image_url, is_available, sort_order)
-values
+select v.name, v.category, v.description, v.price, v.image_url, v.is_available, v.sort_order
+from (values
   ('Natty Coco Bowl', 'Smoothie Bowls', 'Coconut milk, vanilla, salt & banana. Topped with granola, rice puffs, coconut flakes & gula melaka syrup.', 16, '/images/gallery/IMG_7229.jpeg', true, 1),
   ('Purple Paradise Bowl', 'Smoothie Bowls', 'Banana, dragonfruit, pineapple, berries, coconut milk & blue pea powder. Topped with granola, banana, coconut flakes & flaxseeds.', 16, '/images/gallery/IMG_7232.jpeg', true, 2),
   ('Munchies Bowl', 'Smoothie Bowls', 'Banana, coconut milk, cocoa powder & a pinch of salt. Topped with granola, choco chips, rice puff & peanut butter.', 16, '/images/gallery/IMG_7198.jpeg', true, 3),
@@ -76,8 +77,10 @@ values
   ('3 Wellness Shots', 'Wellness Shots', 'Choose any three wellness shots.', 10, null, true, 34),
   ('Kombucha', 'Kombucha', 'Fermented tea. Flavours include lychee lavender, strawberry watermelon mint, pear osmanthus, dragonfruit pineapple cinnamon, green apple cucumber mint and orange passionfruit chilli.', 14, null, true, 35),
   ('Organic Fair Trade Tea', 'Tea & Coffee', 'Hibiscus, black, chamomile, rooibos or peppermint. With non-dairy milk RM 10.', 7, null, true, 36),
-  ('French Press Coffee', 'Tea & Coffee', 'Coarsely ground beans steeped for 4–5 minutes. With non-dairy milk RM 13.', 10, null, true, 37)
-on conflict (name) do nothing;
+  ('French Press Coffee', 'Tea & Coffee', 'Coarsely ground beans steeped for 4–5 minutes. With non-dairy milk RM 13.', 10, null, true, 37) as v(name, category, description, price, image_url, is_available, sort_order)
+where not exists (
+  select 1 from public.menu_items existing where existing.name = v.name
+);
 
 create index if not exists menu_items_sort_order_idx on public.menu_items (sort_order);
 create index if not exists menu_items_available_idx on public.menu_items (is_available);
