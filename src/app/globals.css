@@ -1283,3 +1283,14 @@
 .collab-partner-card-v2>p{margin-bottom:20px}
 @media(max-width:850px){.collab-partner-photo{height:185px}}
 @media(max-width:600px){.collab-partner-card-v2{padding-bottom:21px}.collab-partner-photo{height:220px}.collab-partner-card-v2 .collab-partner-name,.collab-partner-card-v2>p,.collab-partner-card-v2>a{margin-left:19px;margin-right:19px}.collab-partner-card-v2 .collab-partner-name{margin-top:17px}}
+
+
+/* DuitNow checkout payment step */
+.payment-success-card{max-width:620px;margin:0 auto;padding:clamp(24px,5vw,48px);text-align:center;grid-column:1/-1}
+.payment-success-card h2{font-family:var(--font-display,Georgia,serif);font-size:clamp(30px,5vw,46px);margin:12px 0}
+.payment-success-card>p{line-height:1.7;color:var(--muted,#6b6670)}
+.payment-total-row{margin:26px 0;padding:20px 0;border-top:1px solid var(--line,#e8e2df);border-bottom:1px solid var(--line,#e8e2df);font-size:17px}
+.payment-total-row strong{font-size:30px;color:var(--ink,#251d2c)}
+.duitnow-qr-wrap{width:min(100%,340px);margin:24px auto;padding:14px;background:#fff;border:1px solid #eee;border-radius:18px}
+.duitnow-qr-wrap img{display:block;width:100%;height:auto}
+.payment-success-card .checkout-submit{display:inline-flex;width:auto;margin:18px auto 0;text-decoration:none}
