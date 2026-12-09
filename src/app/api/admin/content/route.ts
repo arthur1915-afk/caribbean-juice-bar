@@ -19,12 +19,18 @@ export async function GET(request: NextRequest) {
   else query = query.order(orderColumn, { ascending: true });
   let { data, error } = await query.limit(500);
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-  // The original menu was hard-coded on the customer page. On first admin visit,
-  // create those exact catalogue entries so every existing item can be managed.
-  if (table === "menu_items" && request.nextUrl.searchParams.get("seedDefaults") === "true" && (!data || data.length === 0)) {
-    const { data: seeded, error: seedError } = await auth.db.from("menu_items").insert(defaultMenuItems).select("*");
-    if (seedError) return NextResponse.json({ error: "Could not initialise the existing menu: " + seedError.message }, { status: 500 });
-    data = seeded || [];
+  // The original customer menu was hard-coded. Ensure every original item has
+  // a database row so it can be edited and switched in/out of stock in admin.
+  if (table === "menu_items" && request.nextUrl.searchParams.get("seedDefaults") === "true") {
+    const existingNames = new Set((data || []).map((row: any) => String(row.name || "").trim().toLowerCase()));
+    const missing = defaultMenuItems.filter((row) => !existingNames.has(row.name.toLowerCase()));
+    if (missing.length) {
+      const { error: seedError } = await auth.db.from("menu_items").insert(missing);
+      if (seedError) return NextResponse.json({ error: "Could not initialise missing menu items: " + seedError.message }, { status: 500 });
+      const refreshed = await auth.db.from("menu_items").select("*").order("sort_order", { ascending: true }).order("created_at", { ascending: false }).limit(500);
+      if (refreshed.error) return NextResponse.json({ error: refreshed.error.message }, { status: 500 });
+      data = refreshed.data || [];
+    }
   }
   return NextResponse.json({ items: data || [] });
 }
