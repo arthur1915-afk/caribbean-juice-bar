@@ -52,7 +52,7 @@ export default function CartPage() {
   return <main className="cart-page">
     <header className="site-header">
       <Link href="/" className="wordmark"><BrandLogo/></Link>
-      <nav><Link href="/#story">Our story</Link><Link href="/menu">Menu</Link><Link href="/#boutique">Boutique</Link><Link href="/#visit">Find us</Link></nav>
+      <nav><Link href="/#story">Our story</Link><Link href="/menu">Menu</Link><Link href="/my-orders">My Orders</Link><Link href="/#boutique">Boutique</Link><Link href="/#visit">Find us</Link></nav>
       <div className="header-actions"><CartLink/></div>
     </header>
     <section className="cart-hero cart-hero-premium">
