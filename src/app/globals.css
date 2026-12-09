@@ -1541,3 +1541,15 @@
 .admin-stock-toggle.is-in-stock{border-color:#b7d4bd;background:#edf6ee;color:#28623b}
 .admin-stock-toggle.is-out-of-stock{border-color:#e5caca;background:#f9eded;color:#963b3b}
 @media(max-width:600px){.admin-menu-filter{align-items:stretch;flex-direction:column}.admin-menu-filter select{width:100%;min-width:0}}
+
+
+/* Menu image framing controls */
+.admin-menu-image-preview{position:relative;touch-action:none;cursor:grab}
+.admin-menu-image-preview:active{cursor:grabbing}
+.admin-menu-image-preview img{object-fit:cover;pointer-events:none;user-select:none}
+.admin-image-drag-hint{position:absolute;right:10px;bottom:10px;padding:8px 11px;background:#221a43d9;color:#fff;font-size:9px;letter-spacing:.04em;pointer-events:none}
+.admin-image-position-controls{display:grid;grid-template-columns:1fr 1fr auto;gap:14px;align-items:end}
+.admin-image-position-controls label{display:grid;gap:7px;color:#51465b;font-size:10px;font-weight:700}
+.admin-image-position-controls input{width:100%;accent-color:#98765f}
+.admin-image-position-controls button{padding:10px 12px;border:1px solid #d9cec4;background:#fffdfa;color:#29213f;font-size:10px;font-weight:700;cursor:pointer}
+@media(max-width:650px){.admin-image-position-controls{grid-template-columns:1fr 1fr}.admin-image-position-controls button{grid-column:1/-1}}
