@@ -72,7 +72,7 @@ export async function POST(request: NextRequest) {
   const body = await request.json().catch(() => null);
   if (!validTable(body?.table) || !body?.item || typeof body.item !== "object") return NextResponse.json({ error: "A valid section and item are required." }, { status: 400 });
   const allowed = body.table === "menu_items"
-    ? ["name","category","description","price","image_url","is_available","sort_order"]
+    ? ["name","category","description","price","image_url","image_position","is_available","sort_order"]
     : body.table === "gallery_items"
     ? ["title","caption","media_url","media_type","is_published","sort_order"]
     : body.table === "events"
@@ -91,7 +91,7 @@ export async function PATCH(request: NextRequest) {
   const body = await request.json().catch(() => null);
   if (!validTable(body?.table) || typeof body?.id !== "string" || !body?.item || typeof body.item !== "object") return NextResponse.json({ error: "A valid section, item ID and update are required." }, { status: 400 });
   const allowed = body.table === "menu_items"
-    ? ["name","category","description","price","image_url","is_available","sort_order"]
+    ? ["name","category","description","price","image_url","image_position","is_available","sort_order"]
     : body.table === "gallery_items"
     ? ["title","caption","media_url","media_type","is_published","sort_order"]
     : body.table === "events"
