@@ -77,7 +77,7 @@ from (values
   ('3 Wellness Shots', 'Wellness Shots', 'Choose any three wellness shots.', 10, null, true, 34),
   ('Kombucha', 'Kombucha', 'Fermented tea. Flavours include lychee lavender, strawberry watermelon mint, pear osmanthus, dragonfruit pineapple cinnamon, green apple cucumber mint and orange passionfruit chilli.', 14, null, true, 35),
   ('Organic Fair Trade Tea', 'Tea & Coffee', 'Hibiscus, black, chamomile, rooibos or peppermint. With non-dairy milk RM 10.', 7, null, true, 36),
-  ('French Press Coffee', 'Tea & Coffee', 'Coarsely ground beans steeped for 4–5 minutes. With non-dairy milk RM 13.', 10, null, true, 37) as v(name, category, description, price, image_url, is_available, sort_order)
+  ('French Press Coffee', 'Tea & Coffee', 'Coarsely ground beans steeped for 4–5 minutes. With non-dairy milk RM 13.', 10, null, true, 37)) as v(name, category, description, price, image_url, is_available, sort_order)
 where not exists (
   select 1 from public.menu_items existing where existing.name = v.name
 );
