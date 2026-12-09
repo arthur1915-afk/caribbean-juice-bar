@@ -70,7 +70,7 @@ export default function CartPage() {
         <p>Scan the DuitNow QR below using your banking app. Enter the exact amount shown above.</p>
         <div className="duitnow-qr-wrap"><img src="/images/duitnow-caribbean-qr.svg" alt="Caribbean Juice Bar DuitNow QR code"/></div>
         <p className="checkout-note">Check that the recipient shown in your banking app is CARIBBEAN before confirming. This is a static QR, so enter RM {amountDue.toFixed(2)} manually. Your order is already in the staff dashboard, but payment remains pending until staff verify the transfer.</p>
-        <Link className="button button-dark checkout-submit" href="/menu">Back to menu <ArrowRight size={16}/></Link>
+        <Link className="button button-dark checkout-submit" href={`/track?order=${orderNumber||""}&phone=${encodeURIComponent(phone)}`}>Track your order <ArrowRight size={16}/></Link><p className="checkout-note">Keep your order number and phone number to check preparation and collection updates anytime.</p><Link className="continue-shopping" href="/menu">Back to menu</Link>
       </div>
     </section> : !hydrated ? <div className="cart-loading">Loading your bag…</div> : items.length === 0 ? <section className="empty-cart"><ShoppingBag size={35}/><h2>Your bag is taking a little break.</h2><p>Explore the menu and add something fresh.</p><Link className="button button-dark" href="/menu">Explore the menu <ArrowRight size={16}/></Link></section> :
     <section className="cart-layout">
