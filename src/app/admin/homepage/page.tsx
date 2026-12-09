@@ -69,15 +69,13 @@ export default function HomepageEditor(){
  async function save(){
   setSaving(true);setMessage("");const token=await getToken();if(!token){setMessage("Your session expired. Sign in again.");setSaving(false);return;}
   try{
-   for(const group of groups)for(const field of group.fields){
-    const key=field.key;const value=current(key);const existing=entries[key];
-    const method=existing?.id?"PATCH":"POST";
-    const body=existing?.id?{table:"site_content",id:existing.id,item:{content_key:key,content_value:value}}:{table:"site_content",item:{content_key:key,content_value:value}};
-    const response=await fetch("/api/admin/content",{method,headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body:JSON.stringify(body)});
-    const result=await response.json();if(!response.ok)throw new Error(result.error||"Could not save "+field.label);
-    if(result.item?.id)setEntries(old=>({...old,[key]:{id:result.item.id,content_value:value}}));
-   }
-   setMessage("Homepage content saved and published.");router.refresh();
+   const payload=groups.flatMap(group=>group.fields.map(field=>({content_key:field.key,content_value:current(field.key)})));
+   const response=await fetch("/api/admin/content",{method:"PUT",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body:JSON.stringify({items:payload})});
+   const result=await response.json().catch(()=>({}));
+   if(!response.ok)throw new Error(result.error||"Could not save homepage content.");
+   const next:Record<string,Entry>={...entries};
+   (result.items||[]).forEach((row:any)=>{next[row.content_key]={id:row.id,content_value:String(row.content_value??"")};});
+   setEntries(next);setMessage("Homepage content saved and published.");router.refresh();
   }catch(error){setMessage(error instanceof Error?error.message:"Could not save homepage content.");}
   setSaving(false);
  }
