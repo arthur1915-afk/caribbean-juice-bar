@@ -20,6 +20,27 @@ export async function GET(request: NextRequest) {
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
   return NextResponse.json({ items: data || [] });
 }
+export async function PUT(request: NextRequest) {
+  const auth = await verifyAdmin(request);
+  if ("error" in auth) return NextResponse.json({ error: auth.error }, { status: auth.status });
+  const body = await request.json().catch(() => null);
+  if (!Array.isArray(body?.items)) return NextResponse.json({ error: "Homepage content items are required." }, { status: 400 });
+  const results = [];
+  for (const entry of body.items) {
+    if (typeof entry?.content_key !== "string" || typeof entry?.content_value !== "string") {
+      return NextResponse.json({ error: "Each homepage entry needs a content key and text value." }, { status: 400 });
+    }
+    const { data: existing, error: lookupError } = await auth.db.from("site_content").select("id").eq("content_key", entry.content_key).limit(1).maybeSingle();
+    if (lookupError) return NextResponse.json({ error: lookupError.message }, { status: 500 });
+    const query = existing?.id
+      ? auth.db.from("site_content").update({ content_value: entry.content_value, updated_at: new Date().toISOString() }).eq("id", existing.id)
+      : auth.db.from("site_content").insert({ content_key: entry.content_key, content_value: entry.content_value });
+    const { data, error } = await query.select("*").single();
+    if (error) return NextResponse.json({ error: "Could not save " + entry.content_key + ": " + error.message }, { status: 500 });
+    results.push(data);
+  }
+  return NextResponse.json({ items: results });
+}
 export async function POST(request: NextRequest) {
   const auth = await verifyAdmin(request);
   if ("error" in auth) return NextResponse.json({ error: auth.error }, { status: auth.status });
