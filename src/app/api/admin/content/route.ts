@@ -1,3 +1,4 @@
+import { defaultMenuItems } from "../../../../lib/default-menu-items";
 import { NextRequest, NextResponse } from "next/server";
 import { verifyAdmin } from "../../../../lib/admin-server";
 
@@ -16,8 +17,15 @@ export async function GET(request: NextRequest) {
   let query = auth.db.from(table).select("*");
   if (table !== "site_content") query = query.order(orderColumn, { ascending: true }).order("created_at", { ascending: false });
   else query = query.order(orderColumn, { ascending: true });
-  const { data, error } = await query.limit(500);
+  let { data, error } = await query.limit(500);
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  // The original menu was hard-coded on the customer page. On first admin visit,
+  // create those exact catalogue entries so every existing item can be managed.
+  if (table === "menu_items" && request.nextUrl.searchParams.get("seedDefaults") === "true" && (!data || data.length === 0)) {
+    const { data: seeded, error: seedError } = await auth.db.from("menu_items").insert(defaultMenuItems).select("*");
+    if (seedError) return NextResponse.json({ error: "Could not initialise the existing menu: " + seedError.message }, { status: 500 });
+    data = seeded || [];
+  }
   return NextResponse.json({ items: data || [] });
 }
 export async function PUT(request: NextRequest) {
