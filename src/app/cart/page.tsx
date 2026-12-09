@@ -20,47 +20,35 @@ export default function CartPage() {
   const [sent, setSent] = useState(false);
   const [saving, setSaving] = useState(false);
   const [orderNumber, setOrderNumber] = useState<number | null>(null);
+  const [paymentStep, setPaymentStep] = useState(false);
+  const [amountDue, setAmountDue] = useState(0);
 
   async function submitOrder(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!items.length) { setError("Your bag is empty. Add something delicious first."); return; }
     if (!name.trim() || !phone.trim() || !pickup) { setError("Please complete your name, phone number and preferred collection time."); return; }
     setSaving(true);
-    const whatsappWindow = window.open("about:blank", "_blank");
-    let savedOrderNumber: number | null = null;
+    setError("");
     try {
-      const response = await fetch("/api/orders", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name, phone, pickup, notes, items }) });
+      const paymentNotes = [notes.trim(), "Payment method: DuitNow QR", "Payment status: Awaiting staff verification"].filter(Boolean).join("\\n");
+      const response = await fetch("/api/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, phone, pickup, notes: paymentNotes, items })
+      });
       const result = await response.json();
-      if (!response.ok) { if(whatsappWindow) whatsappWindow.close(); setError(result.error || "We could not save your order request."); setSaving(false); return; }
-      savedOrderNumber = result.order?.order_number ?? null;
-      setOrderNumber(savedOrderNumber);
-    } catch { if(whatsappWindow) whatsappWindow.close(); setError("We could not connect to the order system. Please try again."); setSaving(false); return; }
-    const orderLines = items.map(item => `• ${item.qty} × ${item.name} — RM ${(item.price * item.qty).toFixed(2)}`).join("\n");
-    const message = [
-      "CARIBBEAN JUICE BAR — ORDER REQUEST",
-      ...(savedOrderNumber ? [`Order number: #${savedOrderNumber}`] : []),
-      "",
-      `Name: ${name.trim()}`,
-      `Contact: ${phone.trim()}`,
-      `Preferred collection time: ${new Date(pickup).toLocaleString("en-MY",{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Kuala_Lumpur"})}`,
-      "",
-      "ORDER",
-      orderLines,
-      "",
-      `Items subtotal: RM ${subtotal.toFixed(2)}`,
-      "Please confirm availability, final total and payment arrangements.",
-      notes.trim() ? `Notes: ${notes.trim()}` : ""
-    ].filter(Boolean).join("\n");
-    const subject = encodeURIComponent("Caribbean Juice Bar order request");
-    const body = encodeURIComponent(message);
-    if (WHATSAPP_NUMBER) {
-      const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER.replace(/[^0-9]/g, "")}?text=${body}`;
-      if (whatsappWindow) whatsappWindow.location.href = whatsappUrl;
-      else window.location.href = whatsappUrl;
-    } else { if(whatsappWindow) whatsappWindow.close();
-      window.location.href = `mailto:${BUSINESS_EMAIL}?subject=${subject}&body=${body}`;
+      if (!response.ok) {
+        setError(result.error || "We could not save your order.");
+        setSaving(false);
+        return;
+      }
+      setOrderNumber(result.order?.order_number ?? null);
+      setAmountDue(subtotal);
+      setPaymentStep(true);
+      clearCart();
+    } catch {
+      setError("We could not connect to the order system. Please try again.");
     }
-    setSent(true);
     setSaving(false);
   }
 
@@ -70,8 +58,8 @@ export default function CartPage() {
       <nav><Link href="/#story">Our story</Link><Link href="/menu">Menu</Link><Link href="/#boutique">Boutique</Link><Link href="/#visit">Find us</Link></nav>
       <div className="header-actions"><CartLink/></div>
     </header>
-    <section className="cart-hero cart-hero-premium"><span className="kicker">MADE FRESH, JUST FOR YOU</span><h1>Your <em>bag.</em></h1><p>One step closer to something delicious by the water.</p><div className="checkout-steps"><span className="active">01 <b>Your selection</b></span><i/><span>02 <b>Collection details</b></span><i/><span>03 <b>Send request</b></span></div></section>
-    {!hydrated ? <div className="cart-loading">Loading your bag…</div> : items.length === 0 ? <section className="empty-cart"><ShoppingBag size={35}/><h2>Your bag is taking a little break.</h2><p>Explore the menu and add something fresh.</p><Link className="button button-dark" href="/menu">Explore the menu <ArrowRight size={16}/></Link></section> :
+    <section className="cart-hero cart-hero-premium"><span className="kicker">MADE FRESH, JUST FOR YOU</span><h1>Your <em>bag.</em></h1><p>One step closer to something delicious by the water.</p><div className="checkout-steps"><span className="active">01 <b>Your selection</b></span><i/><span>02 <b>Collection details</b></span><i/><span className="active">03 <b>Payment</b></span></div></section>
+    {paymentStep ? <section className="cart-layout"><div className="checkout-card payment-success-card"><span className="kicker">ORDER RECEIVED</span><h2>Your order is with our team.</h2><p>Reference {orderNumber ? `#${orderNumber}` : "saved"} · Payment is awaiting staff verification.</p><div className="subtotal-row payment-total-row"><span>Amount to pay</span><strong>RM {amountDue.toFixed(2)}</strong></div><p>Scan this Caribbean Juice Bar DuitNow QR using your banking app. Enter the exact amount shown above before confirming the transfer.</p><div className="duitnow-qr-wrap"><img src="/images/duitnow-caribbean-qr.jpeg" alt="Caribbean Juice Bar DuitNow QR code" /></div><p className="checkout-note">Please make sure the recipient shown in your banking app is Caribbean Juice Bar. This static QR does not fill in the amount automatically, so enter RM {amountDue.toFixed(2)} manually. Your order is visible to our staff, but payment is not marked as received until they verify it.</p><Link className="button button-dark checkout-submit" href="/menu">Back to menu <ArrowRight size={16}/></Link></div></section> : !hydrated ? <div className="cart-loading">Loading your bag…</div> : items.length === 0 ? <section className="empty-cart"><ShoppingBag size={35}/><h2>Your bag is taking a little break.</h2><p>Explore the menu and add something fresh.</p><Link className="button button-dark" href="/menu">Explore the menu <ArrowRight size={16}/></Link></section> :
     <section className="cart-layout">
       <div className="cart-items">
         <div className="cart-section-heading"><h2>Your selection</h2><span>{items.reduce((n,item)=>n+item.qty,0)} items</span></div>
@@ -93,9 +81,9 @@ export default function CartPage() {
           <div className="subtotal-row"><span>Items subtotal</span><strong>RM {subtotal.toFixed(2)}</strong></div>
           <p className="checkout-note">This sends an order request, not a confirmed booking. The team will confirm item availability, any applicable charges, collection time and payment arrangements.</p>
           {error && <p className="form-error" role="alert">{error}</p>}
-          {sent && <div className="order-confirmation" role="status"><span>✓</span><div><strong>Order request saved</strong><p>{orderNumber? `Your reference is #${orderNumber}. `:""}Please send the prepared WhatsApp message so our team can confirm your order.</p></div></div> }
-          <button className="button button-dark checkout-submit" type="submit" disabled={saving||sent}>{saving ? "Saving your order…" : sent ? "Request saved" : "Continue to WhatsApp"} <ArrowRight size={16}/></button>
-          <p className="checkout-channel">Your order is saved to the staff dashboard first. WhatsApp then opens so you can send the order to the team.</p>
+          
+          <button className="button button-dark checkout-submit" type="submit" disabled={saving||sent}>{saving ? "Submitting order…" : "Place order & proceed to payment"} <ArrowRight size={16}/></button>
+          <p className="checkout-channel">Your order will be sent directly to our staff dashboard. DuitNow payment details appear after you submit.</p>
         </form>
       </aside>
     </section>}
