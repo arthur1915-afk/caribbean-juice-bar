@@ -2,10 +2,17 @@ import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, Clock3, Instagram, MapPin, MessageCircle, ShoppingBag } from "lucide-react";
 import CartLink from "../components/cart-link";
 import BrandLogo from "../components/brand-logo";
+import { getHomepageContent } from "../lib/homepage-content";
 
 const hours=[["Monday","3pm – 10pm"],["Tuesday","3pm – 10pm"],["Wednesday","3pm – 10pm"],["Thursday","3pm – 10pm"],["Friday","3pm – 11pm"],["Saturday","12pm – 12am"],["Sunday","12pm – 11pm"]];
 
-export default function Home(){return <main className="home-redesign">
+export const dynamic = "force-dynamic";
+
+export default async function Home(){
+const content=await getHomepageContent();
+const value=(key:string,fallback:string)=>content[key]?.trim()||fallback;
+const image=(key:string,fallback:string)=>content[key]?.trim()||fallback;
+return <main className="home-redesign">
 <div className="topline">SLOW DOWN <span>✳</span> FUEL UP <span>✳</span> ENJOY THE MOMENT</div>
 <header className="site-header"><Link href="/" className="wordmark"><BrandLogo/></Link><nav aria-label="Main navigation"><a href="#story">Our place</a><Link href="/menu">Menu</Link><a href="#boutique">Boutique</a><Link href="/gallery">Gallery</Link><Link href="/events">Events</Link><Link href="/collaborations">Collaborations</Link><Link href="/my-orders">My Orders</Link><a href="#visit">Find us</a></nav><div className="header-actions"><Link className="home-orders-cta" href="/my-orders">My Orders <ArrowUpRight size={14}/></Link><CartLink/><Link className="header-cta" href="/menu">Explore menu <ArrowUpRight size={15}/></Link></div></header>
 
@@ -26,34 +33,34 @@ export default function Home(){return <main className="home-redesign">
       <h2 id="caribbean-story-title">Our Caribbean<br/><em>Story.</em></h2>
     </div>
     <div className="story-v2-intro">
-      <p className="story-v2-lead">A little island spirit, poured fresh in Puteri Harbour.</p>
-      <p>At Caribbean Juice Bar, we bring vibrant flavours and colour to your day. We use locally sourced produce whenever possible, choosing fresh ingredients that capture the bright, feel-good spirit of the islands.</p>
+      <p className="story-v2-lead">{value("story_lead","A little island spirit, poured fresh in Puteri Harbour.")}</p>
+      <p>{value("story_intro","At Caribbean Juice Bar, we bring vibrant flavours and colour to your day. We use locally sourced produce whenever possible, choosing fresh ingredients that capture the bright, feel-good spirit of the islands.")}</p>
     </div>
   </div>
   <div className="story-v2-gallery" aria-label="Fresh produce and Caribbean Juice Bar">
-    <div className="story-v2-photo story-v2-photo-main"><span>FRESHNESS IN EVERY POUR</span></div>
-    <div className="story-v2-photo story-v2-photo-detail"><span>MADE FOR THE MOMENT</span></div>
+    <div className="story-v2-photo story-v2-photo-main" style={{backgroundImage: "url(" + image("story_image_main","https://static.wixstatic.com/media/67bd81_63c90b3ec92c48c89430cf183712fb34~mv2.jpeg/v1/crop/x_72,y_0,w_935,h_1221/fill/w_900,h_900,al_c,q_85/WhatsApp%20Image%202024-05-30%20at%2013_27_58.jpeg") + ")"}}><span>FRESHNESS IN EVERY POUR</span></div>
+    <div className="story-v2-photo story-v2-photo-detail" style={{backgroundImage: "url(" + image("story_image_detail","https://static.wixstatic.com/media/67bd81_0b46c4506333411286ed1357675ff925~mv2.jpeg/v1/crop/x_20,y_0,w_982,h_1280/fill/w_750,h_900,al_c,q_85/WhatsApp%20Image%202024-09-10%20at%2012_56_59%20%281%29.jpeg") + ")"}}><span>MADE FOR THE MOMENT</span></div>
     <div className="story-v2-note"><span className="story-v2-note-star">✳</span><p>Good ingredients.<br/><em>Good energy.</em></p><small>THE CARIBBEAN WAY</small></div>
   </div>
   <div className="story-v2-pillars">
-    <article><span>01 <i>/</i> COMMUNITY</span><h3>Island Community</h3><p>More than a place to grab a drink, we're a relaxed meeting point where locals and visitors can come together, share a moment and savour a taste of the tropics.</p></article>
-    <article><span>02 <i>/</i> PLANET</span><h3>Sustainable Practices</h3><p>We aim to make thoughtful choices, from eco-conscious packaging to supporting local producers whenever we can. Better habits make a difference.</p></article>
-    <article><span>03 <i>/</i> QUALITY</span><h3>Pure Integrity</h3><p>We believe in keeping things honest. Every ingredient is chosen with care, so the natural flavour of what goes into your glass can shine through.</p></article>
+    <article><span>01 <i>/</i> COMMUNITY</span><h3>{value("community_title","Island Community")}</h3><p>{value("community_text","More than a place to grab a drink, we're a relaxed meeting point where locals and visitors can come together, share a moment and savour a taste of the tropics.")}</p></article>
+    <article><span>02 <i>/</i> PLANET</span><h3>{value("sustainability_title","Sustainable Practices")}</h3><p>{value("sustainability_text","We aim to make thoughtful choices, from eco-conscious packaging to supporting local producers whenever we can. Better habits make a difference.")}</p></article>
+    <article><span>03 <i>/</i> QUALITY</span><h3>{value("quality_title","Pure Integrity")}</h3><p>{value("quality_text","We believe in keeping things honest. Every ingredient is chosen with care, so the natural flavour of what goes into your glass can shine through.")}</p></article>
   </div>
   <div className="serving-v2">
     <div className="serving-v2-visual">
-      <div className="serving-v2-photo serving-v2-photo-one"><span>JUICES & SMOOTHIES</span></div>
-      <div className="serving-v2-photo serving-v2-photo-two"><span>BOWLS & BITES</span></div>
+      <div className="serving-v2-photo serving-v2-photo-one" style={{backgroundImage: "url(" + image("serving_image_juices","https://static.wixstatic.com/media/67bd81_0b46c4506333411286ed1357675ff925~mv2.jpeg/v1/crop/x_20,y_0,w_982,h_1280/fill/w_700,h_850,al_c,q_85/WhatsApp%20Image%202024-09-10%20at%2012_56_59%20%281%29.jpeg") + ")"}}><span>JUICES & SMOOTHIES</span></div>
+      <div className="serving-v2-photo serving-v2-photo-two" style={{backgroundImage: "url(" + image("serving_image_bowls","https://static.wixstatic.com/media/67bd81_63c90b3ec92c48c89430cf183712fb34~mv2.jpeg/v1/crop/x_72,y_0,w_935,h_1221/fill/w_700,h_850,al_c,q_85/WhatsApp%20Image%202024-05-30%20at%2013_27_58.jpeg") + ")"}}><span>BOWLS & BITES</span></div>
       <div className="serving-v2-stamp">FRESH<br/>DAILY <b>✳</b></div>
     </div>
     <div className="serving-v2-copy">
       <div className="home-section-kicker">FRESH FROM OUR BAR <span>✳</span></div>
       <h2>What we're<br/><em>serving.</em></h2>
-      <p>From vibrant vegan juices and creamy smoothies to wellness shots, smoothie bowls and delicious vegan snacks, there's something for a quick pick-me-up, a light meal or a little treat.</p>
+      <p>{value("serving_intro","From vibrant vegan juices and creamy smoothies to wellness shots, smoothie bowls and delicious vegan snacks, there's something for a quick pick-me-up, a light meal or a little treat.")}</p>
       <div className="serving-v2-points">
-        <div><b>01</b><span><strong>Cold-pressed, made in-house</strong><small>Our own juices, freshly prepared in daily batches.</small></span></div>
-        <div><b>02</b><span><strong>No added sugar</strong><small>Fresh flavour without adding sugar to our juices.</small></span></div>
-        <div><b>03</b><span><strong>No ice fillers</strong><small>Our smoothies and bowls are made without ice fillers.</small></span></div>
+        <div><b>01</b><span><strong>{value("serving_coldpress_title","Cold-pressed, made in-house")}</strong><small>{value("serving_coldpress_text","Our own juices, freshly prepared in daily batches.")}</small></span></div>
+        <div><b>02</b><span><strong>{value("serving_sugar_title","No added sugar")}</strong><small>{value("serving_sugar_text","Fresh flavour without adding sugar to our juices.")}</small></span></div>
+        <div><b>03</b><span><strong>{value("serving_ice_title","No ice fillers")}</strong><small>{value("serving_ice_text","Our smoothies and bowls are made without ice fillers.")}</small></span></div>
       </div>
       <Link className="serving-v2-link" href="/menu">EXPLORE THE MENU <ArrowUpRight size={16}/></Link>
     </div>
