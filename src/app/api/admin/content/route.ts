@@ -13,13 +13,18 @@ export async function GET(request: NextRequest) {
   if ("error" in auth) return NextResponse.json({ error: auth.error }, { status: auth.status });
   const table = request.nextUrl.searchParams.get("table");
   if (!validTable(table)) return NextResponse.json({ error: "Unknown content section." }, { status: 400 });
-  const orderColumn = table === "site_content" ? "content_key" : "sort_order";
-  let query = auth.db.from(table).select("*");
-  // Only order by the stable display column. Some older menu_items tables do
-  // not have created_at, and ordering by a missing column prevents the menu
-  // from loading before the default-item import can even run.
-  query = query.order(orderColumn, { ascending: true });
-  let { data, error } = await query.limit(500);
+  // Do not assume legacy content tables have optional ordering columns.
+  // Fetch first, then sort in memory so schema differences cannot hide the
+  // entire admin menu before we can report or repair them.
+  let { data, error } = await auth.db.from(table).select("*").limit(500);
+  if (!error && Array.isArray(data)) {
+    const sortKey = table === "site_content" ? "content_key" : "sort_order";
+    data.sort((a: any, b: any) => {
+      const av = a?.[sortKey]; const bv = b?.[sortKey];
+      if (sortKey === "content_key") return String(av || "").localeCompare(String(bv || ""));
+      return (Number(av) || 0) - (Number(bv) || 0);
+    });
+  }
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
   // The original customer menu was hard-coded. Ensure every original item has
   // a database row so it can be edited and switched in/out of stock in admin.
@@ -29,9 +34,10 @@ export async function GET(request: NextRequest) {
     if (missing.length) {
       const { error: seedError } = await auth.db.from("menu_items").insert(missing);
       if (seedError) return NextResponse.json({ error: "Could not initialise missing menu items: " + seedError.message }, { status: 500 });
-      const refreshed = await auth.db.from("menu_items").select("*").order("sort_order", { ascending: true }).limit(500);
+      const refreshed = await auth.db.from("menu_items").select("*").limit(500);
       if (refreshed.error) return NextResponse.json({ error: refreshed.error.message }, { status: 500 });
       data = refreshed.data || [];
+      data.sort((a: any, b: any) => (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0));
     }
   }
   return NextResponse.json({ items: data || [] });
