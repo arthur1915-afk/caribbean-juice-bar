@@ -7,9 +7,6 @@ import { useCart } from "../../components/cart-provider";
 import CartLink from "../../components/cart-link";
 import BrandLogo from "../../components/brand-logo";
 
-const BUSINESS_EMAIL = "juicebarcaribbean@gmail.com";
-const WHATSAPP_NUMBER = "601111456022"; // Caribbean Juice Bar WhatsApp, Malaysia (+60)
-
 export default function CartPage() {
   const { items, subtotal, setQuantity, removeItem, clearCart, hydrated } = useCart();
   const [name, setName] = useState("");
@@ -17,7 +14,6 @@ export default function CartPage() {
   const [pickup, setPickup] = useState("");
   const [notes, setNotes] = useState("");
   const [error, setError] = useState("");
-  const [sent, setSent] = useState(false);
   const [saving, setSaving] = useState(false);
   const [orderNumber, setOrderNumber] = useState<number | null>(null);
   const [paymentStep, setPaymentStep] = useState(false);
