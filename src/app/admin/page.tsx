@@ -3,7 +3,7 @@ import {useCallback,useEffect,useMemo,useRef,useState,type FormEvent} from "reac
 import Link from "next/link";
 import BrandLogo from "../../components/brand-logo";
 import {getSupabaseBrowserClient} from "../../lib/supabase-browser";
-import {ArrowLeft,RefreshCw,Search,LogOut,ClipboardList,Clock3,CheckCircle2,PackageCheck,Plus,Trash2,ImagePlus,CalendarDays,Utensils,Images,Home,Save,BarChart3,Download} from "lucide-react";
+import {ArrowLeft,RefreshCw,Search,LogOut,ClipboardList,Clock3,CheckCircle2,PackageCheck,Plus,Trash2,ImagePlus,CalendarDays,Utensils,Images,Home,Save,BarChart3,Download,Gift} from "lucide-react";
 
 type Order={id:string;order_number:number;customer_name:string;customer_phone:string;pickup_at:string;notes:string|null;items:{name:string;qty:number;price:number}[];subtotal:number;status:"pending"|"confirmed"|"preparing"|"ready"|"completed"|"cancelled";created_at:string};
 type Section="overview"|"orders"|"reports"|"menu_items"|"gallery_items"|"events"|"site_content";
@@ -97,6 +97,7 @@ export default function AdminPage(){
    <Link href="/" className="admin-side-brand"><BrandLogo/><span>BUSINESS PORTAL</span></Link>
    <div className="admin-side-label">WORKSPACE</div>
    <nav className="admin-side-nav">{sections.map(s=>{const Icon=s.icon;return <button key={s.id} className={section===s.id?"active":""} onClick={()=>{setSection(s.id);setEditing(null);setMessage("");}}><Icon size={17}/><span>{s.label}</span>{s.id==="orders"&&overview.pending.length>0&&<i>{overview.pending.length}</i>}</button>;})}</nav>
+   <Link href="/admin/loyalty" className="admin-homepage-editor-link"><Gift size={17}/><span>Loyalty & coupons</span><ArrowLeft size={13}/></Link>
    <Link href="/admin/homepage" className="admin-homepage-editor-link"><Home size={17}/><span>Homepage editor</span><ArrowLeft size={13}/></Link>
    <div className="admin-side-bottom"><div className="admin-user-chip"><span className="admin-user-avatar">{(userEmail[0]||"C").toUpperCase()}</span><div><strong>Administrator</strong><small>{userEmail}</small></div></div><button onClick={()=>void logout()} className="admin-signout"><LogOut size={16}/> Sign out</button><Link href="/" className="admin-view-site">View customer website <ArrowLeft size={14}/></Link></div>
   </aside>
