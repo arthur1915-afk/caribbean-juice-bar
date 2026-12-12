@@ -1474,9 +1474,10 @@
 
 
 /* Dedicated homepage content editor */
-.admin-homepage-editor-link{display:flex;align-items:center;gap:12px;margin:0 13px 14px;padding:12px 13px;border:1px solid #bca48f;background:#f5eee7;color:#29213f;font-size:11px;font-weight:700}
+.admin-homepage-editor-link{display:flex;align-items:center;gap:13px;min-height:45px;margin:9px 0 0;padding:0 13px;border:0;border-radius:5px;background:transparent;color:#d0c9d7;text-decoration:none;text-align:left;font:500 12px var(--sans,Arial,sans-serif);transition:background .18s,color .18s}
+.admin-homepage-editor-link svg{color:#a99caf}
 .admin-homepage-editor-link svg:last-child{margin-left:auto;transform:rotate(180deg)}
-.admin-homepage-editor-link:hover{background:#e9ded3}
+.admin-homepage-editor-link:hover{background:#30294c;color:#fff}
 .homepage-editor-page{min-height:100vh;background:#f7f2ec;color:#29213f}
 .homepage-editor-header{padding:25px max(6%,calc((100% - 1160px)/2)) 48px;background:#221a43;color:#fcf5ed}
 .homepage-editor-header>a{display:inline-flex;align-items:center;gap:8px;color:#e4d8ce;font-size:11px}
