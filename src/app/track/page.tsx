@@ -5,7 +5,7 @@ import {ArrowLeft,CheckCircle2,Clock3,PackageCheck,ChefHat,Search,RefreshCw} fro
 
 type Order={order_number:number;created_at:string;pickup_at:string;status:string;items:{name:string;qty:number;price:number}[];subtotal:number};
 const steps=[{key:"pending",label:"Order received",detail:"We've received your order request.",icon:CheckCircle2},{key:"preparing",label:"Preparing your order",detail:"Our team is preparing your items.",icon:ChefHat},{key:"ready",label:"Ready for pick-up",detail:"Your order is ready. Please collect it at the bar.",icon:PackageCheck}];
-const GOOGLE_REVIEW_URL = process.env.NEXT_PUBLIC_GOOGLE_REVIEW_URL || "";
+const GOOGLE_REVIEW_URL = "https://search.google.com/local/writereview?placeid=ChIJpd_oLFQN2jERYxobSeLJTm8";
 const money=(n:number)=>new Intl.NumberFormat("en-MY",{style:"currency",currency:"MYR"}).format(Number(n)||0);
 const dt=(v:string)=>new Date(v).toLocaleString("en-MY",{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Kuala_Lumpur"});
 export default function TrackOrderPage(){
