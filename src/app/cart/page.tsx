@@ -7,6 +7,8 @@ import { useCart } from "../../components/cart-provider";
 import CartLink from "../../components/cart-link";
 import BrandLogo from "../../components/brand-logo";
 
+const GOOGLE_REVIEW_URL = "https://search.google.com/local/writereview?placeid=ChIJpd_oLFQN2jERYxobSeLJTm8";
+
 export default function CartPage() {
   const { items, subtotal, setQuantity, removeItem, clearCart, hydrated } = useCart();
   const [name, setName] = useState("");
@@ -66,6 +68,7 @@ export default function CartPage() {
         <span className="kicker"><CheckCircle2 size={15} style={{display:"inline",verticalAlign:"middle"}}/> ORDER RECEIVED</span>
         <h2>Your order is with our team.</h2>
         <p>Reference {orderNumber ? `#${orderNumber}` : "saved"} · Payment is awaiting staff verification.</p>
+        <section className="google-review-invite" aria-labelledby="google-review-title"><span className="google-review-stars" aria-hidden="true">★★★★★</span><h3 id="google-review-title">Thanks for choosing Caribbean Juice Bar!</h3><p>While we prepare your order, you can share your experience with us on Google. We welcome honest feedback.</p><a className="google-review-button" href={GOOGLE_REVIEW_URL} target="_blank" rel="noopener noreferrer">Write a Google review <span aria-hidden="true">↗</span></a></section>
         <div className="subtotal-row payment-total-row"><span>Amount to pay</span><strong>RM {amountDue.toFixed(2)}</strong></div>
         <p>Scan the DuitNow QR below using your banking app. Enter the exact amount shown above.</p>
         <div className="duitnow-qr-wrap"><img src="/images/duitnow-caribbean-qr.svg" alt="Caribbean Juice Bar DuitNow QR code"/></div>
