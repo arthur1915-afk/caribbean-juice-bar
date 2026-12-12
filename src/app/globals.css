@@ -1579,3 +1579,24 @@
 .ai-menu-suggestions span{padding:10px 12px;border:1px solid #e8ded5;border-radius:9px;color:#51465b;font-size:10px}
 .ai-menu-setup-note{padding-top:10px;border-top:1px solid #eee7e0;color:#8a7c7b;font-size:9px;line-height:1.6}
 @media(max-width:600px){.ai-menu-widget{right:12px;bottom:calc(14px + env(safe-area-inset-bottom))}.ai-menu-launcher{gap:8px;padding:9px 12px 9px 9px}.ai-menu-launcher-icon{width:35px;height:35px}.ai-menu-launcher-copy strong{font-size:11px}.ai-menu-launcher-copy small{font-size:8px}.ai-menu-panel{width:min(350px,calc(100vw - 24px))}}
+
+
+/* Free fruit bowl welcome offer on QR menu entry */
+.fruit-offer-backdrop{position:fixed;z-index:120;inset:0;display:grid;place-items:center;padding:18px;background:#171225b8;backdrop-filter:blur(5px)}
+.fruit-offer-modal{position:relative;width:min(455px,100%);max-height:min(90vh,850px);overflow:auto;padding:clamp(27px,6vw,43px);background:#fcf5ed;color:#221a43;text-align:center;box-shadow:0 25px 90px #0004;border:1px solid #e4d5c7}
+.fruit-offer-close{position:absolute;right:13px;top:10px;width:35px;height:35px;border:0;background:transparent;color:#51465b;font-size:27px;cursor:pointer}
+.fruit-offer-kicker{display:block;color:#98765f;font-size:8px;font-weight:700;letter-spacing:.2em}
+.fruit-offer-art{width:86px;height:86px;display:grid;place-items:center;margin:22px auto 15px;border-radius:50%;background:#efe2d4;font-size:47px}
+.fruit-offer-modal h2{margin:12px 0;font:500 clamp(38px,8vw,53px)/1.02 var(--serif);letter-spacing:-.045em}
+.fruit-offer-modal h2 em{color:#98765f;font-weight:400}
+.fruit-offer-modal>p{max-width:330px;margin:0 auto 23px;color:#706979;font-size:11px;line-height:1.9}
+.fruit-offer-primary{width:100%;min-height:48px;display:flex;align-items:center;justify-content:center;gap:10px;padding:13px 17px;border:1px solid #221a43;background:#221a43;color:#fcf5ed;font-size:11px;font-weight:700;cursor:pointer}
+.fruit-offer-primary:hover{background:#3a3156}
+.fruit-offer-secondary{display:block;width:100%;margin-top:10px;padding:12px;border:1px solid #d9cec4;background:transparent;color:#51465b;font-size:10px;cursor:pointer}
+.fruit-offer-modal>small{display:block;margin-top:16px;color:#8b8083;font-size:8px;line-height:1.6}
+.fruit-offer-form{display:grid;gap:12px;text-align:left}
+.fruit-offer-form label{display:grid;gap:6px;color:#51465b;font-size:10px;font-weight:700}
+.fruit-offer-form input{width:100%;min-height:43px;padding:11px 12px;border:1px solid #ded3c9;border-radius:0;background:#fffdfa;color:#221a43;font:11px var(--sans);outline:none}
+.fruit-offer-form input:focus{border-color:#98765f;box-shadow:0 0 0 3px #98765f18}
+.fruit-offer-form .fruit-offer-primary{margin-top:5px}
+@media(max-width:480px){.fruit-offer-backdrop{padding:12px}.fruit-offer-modal{padding:32px 23px 25px}.fruit-offer-art{width:72px;height:72px;font-size:39px}.fruit-offer-modal h2{font-size:42px}}
