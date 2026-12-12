@@ -1,7 +1,6 @@
 "use client";
 import {useEffect,useMemo,useState} from "react";
 import Link from "next/link";
-import {useRouter} from "next/navigation";
 import {getSupabaseBrowserClient} from "../../../lib/supabase-browser";
 import {ArrowLeft,RefreshCw,Search,Gift,CheckCircle2,Clock3,LogOut} from "lucide-react";
 
