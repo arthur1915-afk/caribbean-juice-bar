@@ -30,7 +30,17 @@ export async function GET(request: NextRequest) {
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
   if (table === "gallery_items" && request.nextUrl.searchParams.get("seedDefaults") === "true") {
     const existingUrls = new Set((data || []).map((row: any) => String(row.media_url || "")));
-    const missing = defaultGalleryItems.filter((row) => !existingUrls.has(row.media_url));
+    // Seed the original hard-coded website photos using only legacy gallery
+    // columns. Older databases may not yet have category/image_position; the
+    // pictures must still appear in Admin while the optional migration is pending.
+    const missing = defaultGalleryItems.filter((row) => !existingUrls.has(row.media_url)).map((row) => ({
+      title: row.title,
+      caption: row.caption,
+      media_url: row.media_url,
+      media_type: row.media_type,
+      is_published: row.is_published,
+      sort_order: row.sort_order,
+    }));
     if (missing.length) {
       const { error: seedError } = await auth.db.from("gallery_items").insert(missing);
       if (seedError) return NextResponse.json({ error: "Could not initialise existing gallery photos: " + seedError.message }, { status: 500 });
