@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import {useEffect,useMemo,useState} from "react";
-import {ArrowLeft,ArrowUpRight,Search,Plus} from "lucide-react";
+import {ArrowLeft,ArrowUpRight,Search,Plus,MessageCircle,Sparkles,X} from "lucide-react";
 import CartLink from "../../components/cart-link";
 import BrandLogo from "../../components/brand-logo";
 import { useCart } from "../../components/cart-provider";
@@ -37,6 +37,7 @@ const itemPhotos: Record<string, string> = {
 const cats=["All","Smoothie Bowls","Mini Appetites","Smoothies","Healthy Bites","Mocktails","Fresh Juices","Lemonades","Wellness Shots","Kombucha","Tea & Coffee"];
 export default function MenuPage(){
  const [cat,setCat]=useState("All"),[q,setQ]=useState(""),[added,setAdded]=useState("");
+ const [aiOpen,setAiOpen]=useState(false);
  const [menuItems,setMenuItems]=useState(items);
  const {addItem,count,subtotal}=useCart();
  useEffect(()=>{let alive=true;const supabase=getSupabaseBrowserClient();if(!supabase)return;supabase.from("menu_items").select("id,name,category,description,price,image_url,image_position,is_available,sort_order").eq("is_available",true).order("sort_order",{ascending:true}).then(({data,error})=>{if(!alive||error||!data?.length)return;setMenuItems(data.map(row=>({cat:row.category||"Other",name:row.name,desc:row.description||"",price:"RM "+Number(row.price||0).toFixed(2).replace(/\\.00$/,""),image:row.image_url||undefined,image_position:row.image_position||"50% 50%"})));});return()=>{alive=false;};},[]);
@@ -59,5 +60,12 @@ export default function MenuPage(){
   </section>
   <footer className="footer"><Link href="/" className="wordmark footer-mark"><img className="brand-logo-image" src="/images/caribbean-juice-bar-logo.png" alt="Caribbean Juice Bar"/></Link><p>Slow down. Fuel up. Enjoy the moment.</p><div className="footer-links"><a href="https://www.instagram.com/caribbean.jb/">Instagram</a><a href="mailto:juicebarcaribbean@gmail.com">Email us</a></div><small>© {new Date().getFullYear()} Caribbean Juice Bar · Sandy Beach, Puteri Harbour</small></footer>
   {count>0&&<div className="menu-sticky-cart"><div><strong>{count} {count===1?"item":"items"} in your bag</strong><span>RM {subtotal.toFixed(2)}</span></div><Link href="/cart">View bag <ArrowUpRight size={16}/></Link></div>}
+  <div className="ai-menu-widget">
+   {aiOpen&&<section className="ai-menu-panel" role="dialog" aria-label="AI Ordering Assistant">
+    <div className="ai-menu-panel-head"><div className="ai-menu-avatar"><Sparkles size={18}/></div><div><strong>AI Ordering Assistant</strong><small>Caribbean Juice Bar</small></div><button type="button" onClick={()=>setAiOpen(false)} aria-label="Close AI assistant"><X size={19}/></button></div>
+    <div className="ai-menu-panel-body"><span className="ai-menu-welcome-icon"><Sparkles size={22}/></span><h3>What would you like to know?</h3><p>Ask about ingredients, menu items or what we recommend. I can help you find something you’ll love.</p><div className="ai-menu-suggestions"><span>What is in the Purple Paradise Bowl?</span><span>Recommend a refreshing drink</span><span>Which items are vegan?</span></div><small className="ai-menu-setup-note">Our AI assistant is being connected. Chat responses will be available soon.</small></div>
+   </section>}
+   <button type="button" className="ai-menu-launcher" onClick={()=>setAiOpen(open=>!open)} aria-expanded={aiOpen}><span className="ai-menu-launcher-icon"><Sparkles size={19}/></span><span className="ai-menu-launcher-copy"><strong>AI Ordering Assistant</strong><small>Ask AI about what you would like to order</small></span>{aiOpen?<X size={18}/>:<MessageCircle size={19}/>}</button>
+  </div>
  </main>;
 }
