@@ -40,6 +40,7 @@ export default function MenuPage(){
  const [aiOpen,setAiOpen]=useState(false);
  const [offerStep,setOfferStep]=useState<"welcome"|"claim"|"closed">("welcome");
  const [offerForm,setOfferForm]=useState({name:"",phone:"",email:"",birthday:""});
+ const [offerNotice,setOfferNotice]=useState("");
  const [menuItems,setMenuItems]=useState(items);
  const {addItem,count,subtotal}=useCart();
  useEffect(()=>{let alive=true;const supabase=getSupabaseBrowserClient();if(!supabase)return;supabase.from("menu_items").select("id,name,category,description,price,image_url,image_position,is_available,sort_order").eq("is_available",true).order("sort_order",{ascending:true}).then(({data,error})=>{if(!alive||error||!data?.length)return;setMenuItems(data.map(row=>({cat:row.category||"Other",name:row.name,desc:row.description||"",price:"RM "+Number(row.price||0).toFixed(2).replace(/\\.00$/,""),image:row.image_url||undefined,image_position:row.image_position||"50% 50%"})));});return()=>{alive=false;};},[]);
@@ -77,12 +78,12 @@ export default function MenuPage(){
      <span className="fruit-offer-kicker">YOUR CARIBBEAN REWARD</span>
      <h2 id="fruit-offer-title">Let's get to <em>know you.</em></h2>
      <p>Enter your details to register for your free fruit bowl on your next visit.</p>
-     <form className="fruit-offer-form" onSubmit={e=>{e.preventDefault();setOfferStep("closed");document.getElementById("menu-catalogue")?.scrollIntoView({behavior:"smooth"});}}>
+     <form className="fruit-offer-form" onSubmit={e=>{e.preventDefault();setOfferNotice("The reward registration form is ready, but customer registration is not connected to the database yet.");}}>
       <label>Full name<input required autoComplete="name" value={offerForm.name} onChange={e=>setOfferForm(v=>({...v,name:e.target.value}))} placeholder="Your name"/></label>
       <label>Phone number<input required type="tel" autoComplete="tel" value={offerForm.phone} onChange={e=>setOfferForm(v=>({...v,phone:e.target.value}))} placeholder="+60..."/></label>
       <label>Email address<input required type="email" autoComplete="email" value={offerForm.email} onChange={e=>setOfferForm(v=>({...v,email:e.target.value}))} placeholder="you@example.com"/></label>
       <label>Date of birth<input required type="date" value={offerForm.birthday} onChange={e=>setOfferForm(v=>({...v,birthday:e.target.value}))}/></label>
-      <button type="submit" className="fruit-offer-primary">Register & Claim Reward <ArrowUpRight size={16}/></button>
+      <button type="submit" className="fruit-offer-primary">Register & Claim Reward <ArrowUpRight size={16}/></button>{offerNotice&&<small role="status" className="fruit-offer-notice">{offerNotice}</small>}
      </form>
      <button type="button" className="fruit-offer-secondary" onClick={()=>setOfferStep("welcome")}>Back</button>
     </>}
