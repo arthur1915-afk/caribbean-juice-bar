@@ -38,6 +38,8 @@ const cats=["All","Smoothie Bowls","Mini Appetites","Smoothies","Healthy Bites",
 export default function MenuPage(){
  const [cat,setCat]=useState("All"),[q,setQ]=useState(""),[added,setAdded]=useState("");
  const [aiOpen,setAiOpen]=useState(false);
+ const [offerStep,setOfferStep]=useState<"welcome"|"claim"|"closed">("welcome");
+ const [offerForm,setOfferForm]=useState({name:"",phone:"",email:"",birthday:""});
  const [menuItems,setMenuItems]=useState(items);
  const {addItem,count,subtotal}=useCart();
  useEffect(()=>{let alive=true;const supabase=getSupabaseBrowserClient();if(!supabase)return;supabase.from("menu_items").select("id,name,category,description,price,image_url,image_position,is_available,sort_order").eq("is_available",true).order("sort_order",{ascending:true}).then(({data,error})=>{if(!alive||error||!data?.length)return;setMenuItems(data.map(row=>({cat:row.category||"Other",name:row.name,desc:row.description||"",price:"RM "+Number(row.price||0).toFixed(2).replace(/\\.00$/,""),image:row.image_url||undefined,image_position:row.image_position||"50% 50%"})));});return()=>{alive=false;};},[]);
@@ -60,6 +62,32 @@ export default function MenuPage(){
   </section>
   <footer className="footer"><Link href="/" className="wordmark footer-mark"><img className="brand-logo-image" src="/images/caribbean-juice-bar-logo.png" alt="Caribbean Juice Bar"/></Link><p>Slow down. Fuel up. Enjoy the moment.</p><div className="footer-links"><a href="https://www.instagram.com/caribbean.jb/">Instagram</a><a href="mailto:juicebarcaribbean@gmail.com">Email us</a></div><small>© {new Date().getFullYear()} Caribbean Juice Bar · Sandy Beach, Puteri Harbour</small></footer>
   {count>0&&<div className="menu-sticky-cart"><div><strong>{count} {count===1?"item":"items"} in your bag</strong><span>RM {subtotal.toFixed(2)}</span></div><Link href="/cart">View bag <ArrowUpRight size={16}/></Link></div>}
+  {offerStep!=="closed"&&<div className="fruit-offer-backdrop" role="dialog" aria-modal="true" aria-labelledby="fruit-offer-title">
+   <section className="fruit-offer-modal">
+    <button type="button" className="fruit-offer-close" aria-label="Close offer" onClick={()=>{setOfferStep("closed");document.getElementById("menu-catalogue")?.scrollIntoView({behavior:"smooth"});}}>×</button>
+    {offerStep==="welcome"?<>
+     <span className="fruit-offer-kicker">A LITTLE TREAT FROM US</span>
+     <div className="fruit-offer-art">🍉</div>
+     <h2 id="fruit-offer-title">Enjoy a <em>FREE</em><br/>Fruit Bowl!</h2>
+     <p>Join our Caribbean Juice Bar community and enjoy a complimentary fruit bowl on your next visit.</p>
+     <button type="button" className="fruit-offer-primary" onClick={()=>setOfferStep("claim")}>Claim Now <ArrowUpRight size={16}/></button>
+     <button type="button" className="fruit-offer-secondary" onClick={()=>{setOfferStep("closed");document.getElementById("menu-catalogue")?.scrollIntoView({behavior:"smooth"});}}>Not Interested</button>
+     <small>One welcome reward per customer. Terms apply.</small>
+    </>:<>
+     <span className="fruit-offer-kicker">YOUR CARIBBEAN REWARD</span>
+     <h2 id="fruit-offer-title">Let's get to <em>know you.</em></h2>
+     <p>Enter your details to register for your free fruit bowl on your next visit.</p>
+     <form className="fruit-offer-form" onSubmit={e=>{e.preventDefault();setOfferStep("closed");document.getElementById("menu-catalogue")?.scrollIntoView({behavior:"smooth"});}}>
+      <label>Full name<input required autoComplete="name" value={offerForm.name} onChange={e=>setOfferForm(v=>({...v,name:e.target.value}))} placeholder="Your name"/></label>
+      <label>Phone number<input required type="tel" autoComplete="tel" value={offerForm.phone} onChange={e=>setOfferForm(v=>({...v,phone:e.target.value}))} placeholder="+60..."/></label>
+      <label>Email address<input required type="email" autoComplete="email" value={offerForm.email} onChange={e=>setOfferForm(v=>({...v,email:e.target.value}))} placeholder="you@example.com"/></label>
+      <label>Date of birth<input required type="date" value={offerForm.birthday} onChange={e=>setOfferForm(v=>({...v,birthday:e.target.value}))}/></label>
+      <button type="submit" className="fruit-offer-primary">Register & Claim Reward <ArrowUpRight size={16}/></button>
+     </form>
+     <button type="button" className="fruit-offer-secondary" onClick={()=>setOfferStep("welcome")}>Back</button>
+    </>}
+   </section>
+  </div>}
   <div className="ai-menu-widget">
    {aiOpen&&<section className="ai-menu-panel" role="dialog" aria-label="AI Ordering Assistant">
     <div className="ai-menu-panel-head"><div className="ai-menu-avatar"><Sparkles size={18}/></div><div><strong>AI Ordering Assistant</strong><small>Caribbean Juice Bar</small></div><button type="button" onClick={()=>setAiOpen(false)} aria-label="Close AI assistant"><X size={19}/></button></div>
