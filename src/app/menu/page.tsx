@@ -69,15 +69,15 @@ export default function MenuPage(){
     {offerStep==="welcome"?<>
      <span className="fruit-offer-kicker">A LITTLE TREAT FROM US</span>
      <div className="fruit-offer-art">🍉</div>
-     <h2 id="fruit-offer-title">Enjoy a <em>FREE</em><br/>Fruit Bowl!</h2>
-     <p>Join our Caribbean Juice Bar community and enjoy a complimentary fruit bowl on your next visit.</p>
+     <h2 id="fruit-offer-title">Claim a <em>FREE</em><br/>Smoothie!</h2>
+     <p>Join our Caribbean Juice Bar community and enjoy a free smoothie on your next visit. The coupon is valid for one month from registration.</p>
      <button type="button" className="fruit-offer-primary" onClick={()=>setOfferStep("claim")}>Claim Now <ArrowUpRight size={16}/></button>
      <button type="button" className="fruit-offer-secondary" onClick={()=>{setOfferStep("closed");document.getElementById("menu-catalogue")?.scrollIntoView({behavior:"smooth"});}}>Not Interested</button>
-     <small>One welcome reward per customer. Terms apply.</small>
+     <small>One coupon per customer. Valid for one month from registration and redeemable on your next visit.</small>
     </>:<>
      <span className="fruit-offer-kicker">YOUR CARIBBEAN REWARD</span>
      <h2 id="fruit-offer-title">Let's get to <em>know you.</em></h2>
-     <p>Enter your details to register for your free fruit bowl on your next visit.</p>
+     <p>Enter your details to claim your free smoothie on your next visit. Your coupon will be valid for one month from registration.</p>
      <form className="fruit-offer-form" onSubmit={e=>{e.preventDefault();setOfferNotice("The reward registration form is ready, but customer registration is not connected to the database yet.");}}>
       <label>Full name<input required autoComplete="name" value={offerForm.name} onChange={e=>setOfferForm(v=>({...v,name:e.target.value}))} placeholder="Your name"/></label>
       <label>Phone number<input required type="tel" autoComplete="tel" value={offerForm.phone} onChange={e=>setOfferForm(v=>({...v,phone:e.target.value}))} placeholder="+60..."/></label>
