@@ -1,4 +1,5 @@
 import { defaultMenuItems } from "../../../../lib/default-menu-items";
+import { defaultGalleryItems } from "../../../../lib/default-gallery-items";
 import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { verifyAdmin } from "../../../../lib/admin-server";
@@ -27,6 +28,18 @@ export async function GET(request: NextRequest) {
     });
   }
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  if (table === "gallery_items" && request.nextUrl.searchParams.get("seedDefaults") === "true") {
+    const existingUrls = new Set((data || []).map((row: any) => String(row.media_url || "")));
+    const missing = defaultGalleryItems.filter((row) => !existingUrls.has(row.media_url));
+    if (missing.length) {
+      const { error: seedError } = await auth.db.from("gallery_items").insert(missing);
+      if (seedError) return NextResponse.json({ error: "Could not initialise existing gallery photos: " + seedError.message }, { status: 500 });
+      const refreshed = await auth.db.from("gallery_items").select("*").limit(500);
+      if (refreshed.error) return NextResponse.json({ error: refreshed.error.message }, { status: 500 });
+      data = refreshed.data || [];
+      data.sort((a: any, b: any) => (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0));
+    }
+  }
   // The original customer menu was hard-coded. Ensure every original item has
   // a database row so it can be edited and switched in/out of stock in admin.
   if (table === "menu_items" && request.nextUrl.searchParams.get("seedDefaults") === "true") {
@@ -74,7 +87,7 @@ export async function POST(request: NextRequest) {
   const allowed = body.table === "menu_items"
     ? ["name","category","description","price","image_url","image_position","is_available","sort_order"]
     : body.table === "gallery_items"
-    ? ["title","caption","media_url","media_type","is_published","sort_order"]
+    ? ["title","caption","media_url","media_type","category","image_position","is_published","sort_order"]
     : body.table === "events"
     ? ["title","description","event_date","end_date","image_url","event_type","location","is_published","sort_order"]
     : ["content_key","content_value"];
