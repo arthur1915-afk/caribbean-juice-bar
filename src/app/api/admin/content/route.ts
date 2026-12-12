@@ -106,7 +106,7 @@ export async function PATCH(request: NextRequest) {
   const allowed = body.table === "menu_items"
     ? ["name","category","description","price","image_url","image_position","is_available","sort_order"]
     : body.table === "gallery_items"
-    ? ["title","caption","media_url","media_type","is_published","sort_order"]
+    ? ["title","caption","media_url","media_type","category","image_position","is_published","sort_order"]
     : body.table === "events"
     ? ["title","description","event_date","end_date","image_url","event_type","location","is_published","sort_order"]
     : ["content_key","content_value"];
