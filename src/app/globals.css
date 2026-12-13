@@ -1671,3 +1671,65 @@
  .loyalty-admin-toolbar .admin-status-filters{display:flex;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:4px}
  .loyalty-admin-toolbar .admin-status-filters button{flex:0 0 auto}
 }
+
+
+/* Final header alignment override for Loyalty & Rewards */
+.loyalty-admin header.admin-topbar>a.admin-brand{
+ display:inline-flex!important;
+ flex-direction:row!important;
+ align-items:center!important;
+ justify-content:flex-start!important;
+ gap:10px!important;
+ width:auto!important;
+ min-height:40px;
+ line-height:1!important;
+}
+.loyalty-admin header.admin-topbar>a.admin-brand>.admin-brand-mark{
+ position:static!important;
+ display:grid!important;
+ place-items:center!important;
+ flex:0 0 30px!important;
+ width:30px!important;
+ height:30px!important;
+ margin:0!important;
+ transform:none!important;
+}
+.loyalty-admin header.admin-topbar>a.admin-brand>span:last-child{
+ display:block!important;
+ line-height:1.2!important;
+ text-align:left!important;
+}
+.loyalty-admin header.admin-topbar>.admin-top-actions{
+ display:flex!important;
+ flex-direction:row!important;
+ align-items:center!important;
+ justify-content:flex-end!important;
+ gap:10px!important;
+ width:auto!important;
+ min-width:0;
+ flex-wrap:nowrap!important;
+}
+.loyalty-admin header.admin-topbar>.admin-top-actions>a,
+.loyalty-admin header.admin-topbar>.admin-top-actions>button{
+ position:static!important;
+ display:inline-flex!important;
+ flex:0 0 auto!important;
+ align-items:center!important;
+ justify-content:center!important;
+ width:auto!important;
+ min-width:0!important;
+ height:40px!important;
+ min-height:40px!important;
+ margin:0!important;
+ padding:0 13px!important;
+ white-space:nowrap!important;
+ line-height:1!important;
+ writing-mode:horizontal-tb!important;
+}
+.loyalty-admin header.admin-topbar>.admin-top-actions>button{
+ min-width:94px!important;
+}
+@media(max-width:600px){
+ .loyalty-admin header.admin-topbar{align-items:center!important;flex-direction:row!important;flex-wrap:wrap!important}
+ .loyalty-admin header.admin-topbar>.admin-top-actions{width:100%!important;justify-content:flex-start!important}
+}
