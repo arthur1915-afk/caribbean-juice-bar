@@ -1733,3 +1733,52 @@
  .loyalty-admin header.admin-topbar{align-items:center!important;flex-direction:row!important;flex-wrap:wrap!important}
  .loyalty-admin header.admin-topbar>.admin-top-actions{width:100%!important;justify-content:flex-start!important}
 }
+
+
+/* Isolated loyalty header: avoid inherited generic admin-brand/button rules */
+.loyalty-admin header.admin-topbar{
+ display:flex!important;flex-direction:row!important;align-items:center!important;
+ justify-content:space-between!important;gap:24px!important;min-height:76px!important;
+ height:auto!important;padding:12px clamp(16px,4vw,58px)!important;flex-wrap:nowrap!important;
+}
+.loyalty-admin .loyalty-header-brand{
+ display:flex!important;flex-direction:row!important;align-items:center!important;
+ justify-content:flex-start!important;gap:10px!important;flex:0 1 auto!important;
+ min-width:0!important;width:auto!important;text-decoration:none!important;white-space:nowrap!important;
+}
+.loyalty-admin .loyalty-header-mark{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ flex:0 0 30px!important;width:30px!important;height:30px!important;margin:0!important;
+ border:1px solid #d9cec4!important;border-radius:50%!important;
+ font:500 16px var(--serif,Georgia,serif)!important;line-height:1!important;
+}
+.loyalty-admin .loyalty-header-wordmark{
+ display:block!important;color:#29223e!important;font-size:11px!important;
+ letter-spacing:.08em!important;line-height:1.2!important;text-align:left!important;
+}
+.loyalty-admin .loyalty-header-wordmark small{
+ display:inline!important;margin-left:4px!important;font-size:7px!important;
+ letter-spacing:.16em!important;white-space:nowrap!important;
+}
+.loyalty-admin .loyalty-header-actions{
+ display:flex!important;flex:0 0 auto!important;flex-direction:row!important;
+ align-items:center!important;justify-content:flex-end!important;gap:10px!important;
+ min-width:0!important;margin:0!important;padding:0!important;
+}
+.loyalty-admin .loyalty-header-dashboard,
+.loyalty-admin .loyalty-header-signout{
+ box-sizing:border-box!important;position:static!important;display:inline-flex!important;
+ flex:0 0 auto!important;flex-direction:row!important;align-items:center!important;
+ justify-content:center!important;gap:8px!important;width:auto!important;min-width:0!important;
+ height:40px!important;min-height:40px!important;margin:0!important;padding:0 13px!important;
+ border:1px solid #e4ddd4!important;border-radius:3px!important;background:#fffdfa!important;
+ color:#51485b!important;text-decoration:none!important;font:600 10px var(--sans,Arial,sans-serif)!important;
+ line-height:1!important;white-space:nowrap!important;writing-mode:horizontal-tb!important;
+ cursor:pointer!important;
+}
+.loyalty-admin .loyalty-header-dashboard:hover,
+.loyalty-admin .loyalty-header-signout:hover{background:#f0e9e0!important}
+@media(max-width:600px){
+ .loyalty-admin header.admin-topbar{align-items:center!important;flex-wrap:wrap!important;row-gap:12px!important}
+ .loyalty-admin .loyalty-header-actions{width:100%!important;justify-content:flex-start!important}
+}
